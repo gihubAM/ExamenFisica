@@ -196,6 +196,8 @@ details.acc>.in>p{margin:0}
 .pomo-track i.r{background:var(--ok-soft)}
 .pomo-track i.done{background:var(--accent)} .pomo-track i.r.done{background:var(--ok)}
 .pomo-track i.cur{outline:2px solid var(--fg);outline-offset:-2px}
+.pomo-sounds{align-items:center;font-size:14px;color:var(--muted)}
+.pomo-sounds .btn{padding:7px 11px;font-size:13px}
 .pomo-note{margin:0;font-size:13.5px;color:var(--muted);text-align:center}
 .pomo.running .pomo-set{opacity:.55;pointer-events:none}
 .quiz-head{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
@@ -1496,7 +1498,7 @@ sub,sup{line-height:0}
 <!-- =================== POMODORO =================== -->
 <section data-view="pomodoro" hidden>
   <h1>Pomodoro</h1>
-  <p class="lead">Elige cuánto quieres estudiar y un modo. El temporizador alterna bloques de estudio y descanso y suena una alarma al cambiar de fase y otra más larga al terminar.</p>
+  <p class="lead">Elige cuánto quieres estudiar y un modo. El temporizador alterna bloques de estudio y descanso: suena una melodía al empezar el descanso, otra al volver a estudiar y una fanfarria al terminar la sesión.</p>
   <div class="pomo">
     <div class="pomo-set" id="pomo-set">
       <label class="pomo-total"><span>Tiempo total de estudio</span>
@@ -1516,7 +1518,11 @@ sub,sup{line-height:0}
       <button class="btn primary" id="pomo-start">Empezar</button>
       <button class="btn" id="pomo-skip" disabled>Saltar fase</button>
       <button class="btn" id="pomo-reset">Reiniciar</button>
-      <button class="btn" id="pomo-test">Probar alarma</button>
+    </div>
+    <div class="pomo-btns pomo-sounds"><span>Probar sonidos:</span>
+      <button class="btn" id="pomo-t-rest">Descanso</button>
+      <button class="btn" id="pomo-t-study">Vuelta al estudio</button>
+      <button class="btn" id="pomo-test">Final de sesión</button>
     </div>
     <div class="pomo-track" id="pomo-track" aria-hidden="true"></div>
     <p class="pomo-note">Mantén esta pestaña abierta. Al empezar, el navegador permite que suene la alarma; sube el volumen.</p>
@@ -1675,16 +1681,34 @@ sub,sup{line-height:0}
       document.title=tid?`${fmt(left)} · ${p.t==='s'?'Estudio':'Descanso'}`:'Física I – Segundo parcial: Sólido rígido y Termodinámica';
     }
     function load(i){idx=i; const p=plan[i]; dur=left=p?p.m*60:1; show();}
-    function beep(times,len,freq){
-      try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume();
-        const t0=ctx.currentTime;
-        for(let i=0;i<times;i++){const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=freq[i%freq.length];
-          const st=t0+i*(len+.12); g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(.35,st+.02); g.gain.setValueAtTime(.35,st+len-.05); g.gain.linearRampToValueAtTime(0,st+len);
-          o.connect(g).connect(ctx.destination); o.start(st); o.stop(st+len);}
-      }catch(e){}
+    /* sonidos originales estilo 8 bits */
+    function audio(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); return ctx;}catch(e){return null;}}
+    const hz=n=>440*Math.pow(2,(n-69)/12);
+    const N={G3:55,C3:48,F3:53,A3:57,C4:60,E4:64,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,F5:77,G5:79,A5:81,B5:83,C6:84,D6:86,E6:88};
+    function play(seq,wave,vol,t0){
+      const c=audio(); if(!c) return 0; let t=t0===undefined?c.currentTime+.03:t0;
+      seq.forEach(([n,d])=>{ if(n){const o=c.createOscillator(),g=c.createGain(); o.type=wave; o.frequency.value=hz(N[n]);
+          g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.012); g.gain.setValueAtTime(vol,t+d*.75); g.gain.linearRampToValueAtTime(0,t+d*.95);
+          o.connect(g).connect(c.destination); o.start(t); o.stop(t+d);} t+=d; });
+      return t;
     }
-    const phaseAlarm=next=>beep(3,.35,next==='r'?[660,880]:[880,660]);
-    const finalAlarm=()=>beep(10,.45,[880,1175,1320,1175]);
+    function beep(){audio();} // desbloquea el audio con el primer clic
+    // descanso: tres notas que bajan, suaves
+    const toRest=()=>play([['G5',.16],['E5',.16],['C5',.16],[0,.08],['G4',.5]],'triangle',.3);
+    // vuelta al estudio: arpegio que sube, con energía
+    const toStudy=()=>{const c=audio(); if(!c) return; const t0=c.currentTime+.03;
+      play([['C5',.09],['E5',.09],['G5',.09],['C6',.09],[0,.06],['G5',.09],['C6',.4]],'square',.12,t0);
+      play([['C4',.36],[0,.06],['G4',.5]],'triangle',.25,t0);};
+    // final de sesión: fanfarria original "misión completada"
+    function fanfare(t0){
+      const mel=[['G4',.14],['C5',.14],['E5',.14],['G5',.42],['E5',.14],['G5',.56],[0,.14],
+                 ['A5',.14],['G5',.14],['F5',.14],['E5',.14],['D5',.14],['E5',.28],['C5',.42],[0,.14],
+                 ['E5',.14],['G5',.14],['C6',.14],['B5',.14],['C6',.14],['D6',.28],['E6',.84]];
+      const bass=[['C3',.84],['C3',.56],[0,.14],['F3',.56],['G3',.56],[0,.14],['A3',.42],['G3',.42],['C3',.84]];
+      const end=play(mel,'square',.11,t0); play(bass,'triangle',.3,t0); return end;
+    }
+    const phaseAlarm=next=>next==='r'?toRest():toStudy();
+    const finalAlarm=()=>{const c=audio(); if(!c) return; const e=fanfare(c.currentTime+.05); fanfare(e+.35);};
     function tick(){
       left=Math.max(0,Math.round((endAt-Date.now())/1000)); show();
       if(left>0) return;
@@ -1692,7 +1716,7 @@ sub,sup{line-height:0}
       else{clearInterval(tid); tid=null; idx=plan.length; show(); finalAlarm(); root.classList.remove('running'); $('pomo-start').textContent='Empezar otra'; $('pomo-skip').disabled=true; arc.style.strokeDashoffset=0;}
     }
     function start(){
-      beep(1,.01,[440]); // desbloquea el audio con el clic
+      beep();
       if(idx>=plan.length){build(); load(0);}
       if(tid){clearInterval(tid); tid=null; $('pomo-start').textContent='Continuar'; show(); return;}
       endAt=Date.now()+left*1000; tid=setInterval(tick,500); root.classList.add('running');
@@ -1705,6 +1729,8 @@ sub,sup{line-height:0}
     $('pomo-reset').addEventListener('click',reset);
     $('pomo-skip').addEventListener('click',()=>{if(!tid) return; endAt=Date.now(); tick();});
     $('pomo-test').addEventListener('click',()=>finalAlarm());
+    $('pomo-t-rest').addEventListener('click',()=>toRest());
+    $('pomo-t-study').addEventListener('click',()=>toStudy());
     reset();
   })();
   /* ---------- test rápido ---------- */
