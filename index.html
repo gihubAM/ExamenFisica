@@ -218,6 +218,17 @@ math{font-size:1.08em}
 math[display="block"]{font-size:1.22em;margin:.25em 0}
 .card td math{font-size:1.1em}
 @media (max-width:560px){math[display="block"]{font-size:1.02em}.fx{padding:14px}.fx .eqf,.ex{padding-left:8px;padding-right:8px}.fx dl{grid-template-columns:1fr;gap:2px}.fx dt{margin-top:6px}}
+.cd{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;justify-items:center}
+.cd-set{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cd-set label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.cd-set input{width:70px;font:600 20px var(--mono);text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--fg)}
+.cd-quick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.cd-quick .btn{padding:7px 11px;font-size:13px}
+.cd-time{font:700 clamp(44px,13vw,68px)/1 var(--mono);font-variant-numeric:tabular-nums}
+.cd.done .cd-time{color:var(--ok)}
+.cd-bar{width:100%;height:10px;border-radius:99px;background:#ececea;overflow:hidden}
+.cd-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s linear}
+.cd.running .cd-set,.cd.running .cd-quick{opacity:.5;pointer-events:none}
 footer{margin-top:40px;color:var(--muted);font-size:13.5px}
 sub,sup{line-height:0}
 @media (max-width:560px){.q{padding:16px}.tag{margin-left:0}.reveal,.sol{margin-left:0}.part-q{grid-template-columns:24px 1fr}}
@@ -1804,6 +1815,25 @@ sub,sup{line-height:0}
     <div class="pomo-track" id="pomo-track" aria-hidden="true"></div>
     <p class="pomo-note">Mantén esta pestaña abierta. Al empezar, el navegador permite que suene la alarma; sube el volumen.</p>
   </div>
+  <h2 style="margin-top:40px">Temporizador libre</h2>
+  <p class="lead" style="margin-bottom:12px">Pon el tiempo que quieras (por ejemplo, para hacer un problema o un examen cronometrado). Al llegar a cero suena la fanfarria.</p>
+  <div class="cd" id="cd">
+    <div class="cd-set">
+      <label><input type="number" id="cd-h" min="0" max="23" value="0" inputmode="numeric"><span>h</span></label>
+      <label><input type="number" id="cd-m" min="0" max="59" value="25" inputmode="numeric"><span>min</span></label>
+      <label><input type="number" id="cd-s" min="0" max="59" value="0" inputmode="numeric"><span>s</span></label>
+    </div>
+    <div class="cd-quick">
+      <button class="btn" data-min="10">10 min</button><button class="btn" data-min="20">20 min</button><button class="btn" data-min="30">30 min</button><button class="btn" data-min="50">50 min</button><button class="btn" data-min="120">2 h (examen)</button>
+    </div>
+    <div class="cd-time" id="cd-time">25:00</div>
+    <div class="cd-bar"><i id="cd-fill"></i></div>
+    <div class="pomo-btns">
+      <button class="btn primary" id="cd-start">Empezar</button>
+      <button class="btn" id="cd-reset">Reiniciar</button>
+    </div>
+  </div>
+
 </section>
 
 <footer>Hecho con tus apuntes de los temas 4 y 5, los boletines 5 y 7 y el segundo parcial de 2025. Soluciones recalculadas con g = 9,8 m/s² y R = 8,314 J/(mol·K).</footer>
@@ -2009,6 +2039,27 @@ sub,sup{line-height:0}
     $('pomo-t-rest').addEventListener('click',()=>toRest());
     $('pomo-t-study').addEventListener('click',()=>toStudy());
     reset();
+
+    /* ---------- temporizador libre ---------- */
+    (function(){
+      const box=$('cd'),hE=$('cd-h'),mE=$('cd-m'),sE=$('cd-s'),tE=$('cd-time'),fill=$('cd-fill'),st=$('cd-start');
+      let total=0,left=0,end=0,id=null;
+      const f=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+      function read(){total=left=Math.max(0,(+hE.value||0)*3600+(+mE.value||0)*60+(+sE.value||0)); show();}
+      function show(){tE.textContent=f(left); fill.style.width=total?(100*(1-left/total))+'%':'0';}
+      function reset(){clearInterval(id);id=null;box.classList.remove('running','done');st.textContent='Empezar';read();}
+      function tick(){left=Math.max(0,Math.round((end-Date.now())/1000));show();
+        if(!left){clearInterval(id);id=null;box.classList.remove('running');box.classList.add('done');st.textContent='Empezar otra vez';tE.textContent='¡Tiempo!';finalAlarm();}}
+      st.addEventListener('click',()=>{beep();
+        if(id){clearInterval(id);id=null;st.textContent='Continuar';return;}
+        if(!left||box.classList.contains('done')){box.classList.remove('done');read();}
+        if(!left) return;
+        end=Date.now()+left*1000;id=setInterval(tick,250);box.classList.add('running');st.textContent='Pausar';});
+      $('cd-reset').addEventListener('click',reset);
+      [hE,mE,sE].forEach(e=>e.addEventListener('input',()=>{if(!id) reset();}));
+      document.querySelectorAll('.cd-quick .btn').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.min;hE.value=Math.floor(m/60);mE.value=m%60;sE.value=0;reset();}));
+      reset();
+    })();
   })();
   /* ---------- test rápido ---------- */
   const Q=[
