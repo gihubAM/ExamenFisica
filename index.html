@@ -74,8 +74,8 @@ tr:last-child td{border-bottom:0}
 th{font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--code-bg)}
 td.n,.mono{font-family:var(--mono);white-space:nowrap}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
-.steps li::before{content:counter(s);font:600 12px/24px var(--mono);text-align:center;background:var(--accent-soft);color:var(--accent);border-radius:50%;width:24px;height:24px}
+.steps li{counter-increment:s;display:block;position:relative;padding-left:36px;font-size:15px;min-height:24px}
+.steps li::before{position:absolute;left:0;top:1px;content:counter(s);font:600 12px/24px var(--mono);text-align:center;background:var(--accent-soft);color:var(--accent);border-radius:50%;width:24px;height:24px}
 /* acordeones de teoría */
 details.acc{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:12px}
 details.acc>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;gap:12px;align-items:center;font:600 17px/1.3 var(--display)}
@@ -202,6 +202,22 @@ details.acc>.in>p{margin:0}
 .pomo.running .pomo-set{opacity:.55;pointer-events:none}
 .quiz-head{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .quiz-next{justify-self:center}
+.fx{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px;min-width:0}
+.fx h4{margin:0;font:600 16px/1.3 var(--display);color:var(--accent)}
+.eqf{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.fx .eqf{background:var(--code-bg);border-radius:8px;padding:6px 12px}
+.sol .f.eqf{white-space:normal;font-family:inherit;padding:6px 12px}
+.fx dl{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0;font-size:15px}
+.fx dt{font:600 11.5px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.fx dd{margin:0}
+.ex{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:15px;overflow-x:auto}
+.ex b{color:var(--accent)}
+.procs{display:grid;gap:12px}
+.procs .eqf{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:center}
+math{font-size:1.08em}
+math[display="block"]{font-size:1.22em;margin:.25em 0}
+.card td math{font-size:1.1em}
+@media (max-width:560px){math[display="block"]{font-size:1.02em}.fx{padding:14px}.fx .eqf,.ex{padding-left:8px;padding-right:8px}.fx dl{grid-template-columns:1fr;gap:2px}.fx dt{margin-top:6px}}
 footer{margin-top:40px;color:var(--muted);font-size:13.5px}
 sub,sup{line-height:0}
 @media (max-width:560px){.q{padding:16px}.tag{margin-left:0}.reveal,.sol{margin-left:0}.part-q{grid-template-columns:24px 1fr}}
@@ -282,143 +298,376 @@ sub,sup{line-height:0}
 <!-- =================== TEMA 4 =================== -->
 <section data-view="tema4" hidden>
   <h1>Tema 4 · Dinámica del sólido rígido</h1>
-  <p class="lead">Todo se reduce a dos ecuaciones (traslación del CM y rotación) y una ligadura que une lo lineal con lo angular. Si piden una velocidad después de moverse, usa energía.</p>
+  <p class="lead">Un sólido rígido es un cuerpo que no se deforma: puede trasladarse, girar o las dos cosas a la vez. Para resolver cualquier problema necesitas cuatro herramientas: dónde está su centro de masas, cómo se mueven sus puntos, qué fuerzas y momentos lo aceleran, y la energía.</p>
 
-  <details class="acc" open><summary><span class="num">1</span>Centro de masas</summary><div class="in">
-    <p>Es el punto que se mueve como si toda la masa y todas las fuerzas externas estuvieran en él.</p>
-    <div class="f">r<sub>cm</sub> = Σ m<sub>i</sub>·r<sub>i</sub> / Σ m<sub>i</sub>     ΣF<sub>ext</sub> = M·a<sub>cm</sub></div>
-    <div class="tip"><b>Truco:</b> cada pieza simétrica (barra, disco, aro) se sustituye por una partícula con toda su masa en su centro. El CM siempre queda entre las piezas, más cerca de las que pesan más. Puede caer fuera del cuerpo (escuadra).</div>
+  <div class="tip"><b>Cómo leer este tema:</b> cada fórmula viene con qué significa cada letra, para qué sirve, cuándo usarla y en qué problemas del boletín o del examen aparece. Abre los apartados en orden la primera vez.</div>
+
+  <details class="acc" open><summary><span class="num">1</span>Centro de masas (CM)</summary><div class="in">
+    <p>El centro de masas es el punto que se comporta como si toda la masa del cuerpo estuviera concentrada en él. El peso total actúa ahí.</p>
+    <div class="fx">
+      <h4>Posición del centro de masas</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mi>n</mi></msub></mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex"> \vec r_{cm}=\frac{m_1\vec r_1+m_2\vec r_2+\dots+m_n\vec r_n}{m_1+m_2+\dots+m_n} </annotation></semantics></math></span></div>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>m</mi><mi>i</mi></msub><mtext> </mtext><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mi>i</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>m</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex"> \vec r_{cm}=\frac{\sum_{i=1}^{n} m_i\,\vec r_i}{\sum_{i=1}^{n} m_i} </annotation></semantics></math></span></div>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub><msub><mi>x</mi><mi>n</mi></msub></mrow><mi>M</mi></mfrac></mrow><annotation encoding="application/x-tex"> x_{cm}=\frac{m_1x_1+m_2x_2+\dots+m_nx_n}{M} </annotation></semantics></math></span></div>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>y</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub><msub><mi>y</mi><mi>n</mi></msub></mrow><mi>M</mi></mfrac></mrow><annotation encoding="application/x-tex"> y_{cm}=\frac{m_1y_1+m_2y_2+\dots+m_ny_n}{M} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Sumatorio</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>m</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{i=1}^{n} m_i</annotation></semantics></math></span> es una forma corta de escribir <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">m_1+m_2+\dots+m_n</annotation></semantics></math></span>: suma desde la pieza 1 hasta la n.</dd>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>m</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>m</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">m_1, m_2, \dots, m_n</annotation></semantics></math></span>: masas de cada pieza. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>1</mn></msub><mo separator="true">,</mo><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\vec r_1, \vec r_2, \dots, \vec r_n</annotation></semantics></math></span>: posición del centro de cada pieza. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">M = m_1+m_2+\dots+m_n</annotation></semantics></math></span>: masa total.</dd>
+        <dt>Para qué sirve</dt><dd>Para saber dónde poner el peso total <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">Mg</annotation></semantics></math></span>, qué altura usar en la energía potencial, y qué distancia <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> usar en Steiner y en el momento del peso.</dd>
+        <dt>Cuándo usarla</dt><dd>En todos los problemas de barras soldadas o con partículas pegadas (boletín sólido 1, 2, 10, 16 y examen 2025 P1).</dd>
+        <dt>Truco</dt><dd>Sustituye cada barra, disco o aro por una partícula con toda su masa en su centro geométrico. Pon el origen en la articulación: las cuentas salen más cortas.</dd>
+      </dl>
+      <div class="ex"><b>Ejemplo (boletín 2):</b> barra en X de masa M con centro en <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>L</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(L/2, 0)</annotation></semantics></math></span> y barra en Y con centro en <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>L</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, L/2)</annotation></semantics></math></span>:
+        <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mo>⋅</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mo>+</mo><mi>M</mi><mo>⋅</mo><mn>0</mn></mrow><mrow><mn>2</mn><mi>M</mi></mrow></mfrac><mo>=</mo><mfrac><mi>L</mi><mn>4</mn></mfrac><mspace width="2em"/><msub><mi>y</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mi>L</mi><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex"> x_{cm}=\frac{M\cdot\frac{L}{2}+M\cdot 0}{2M}=\frac{L}{4}\qquad y_{cm}=\frac{L}{4} </annotation></semantics></math></span></div>
+    </div>
+    <div class="fx">
+      <h4>El CM se mueve como una partícula</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><msub><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mrow><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>M</mi><mtext> </mtext><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> \sum \vec F_{ext}=M\,\vec a_{cm} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Para qué sirve</dt><dd>Para calcular fuerzas desconocidas que actúan sobre el sólido: la reacción de una articulación, una tensión o un rozamiento.</dd>
+        <dt>Cuándo usarla</dt><dd>Siempre que pidan una <b>reacción</b> (boletín 8, 10e, examen P1d) o cuando el cuerpo se traslada (rodadura, yoyó).</dd>
+      </dl>
+    </div>
   </div></details>
 
   <details class="acc"><summary><span class="num">2</span>Cinemática de rotación</summary><div class="in">
-    <p>Todos los puntos de un sólido comparten ω y α; lo que cambia es la distancia al eje.</p>
-    <div class="grid">
-      <div class="card"><h3>Escalar</h3><div class="f">v = ωR   a<sub>t</sub> = αR</div><div class="f">a<sub>n</sub> = ω²R   a = √(a<sub>t</sub>² + a<sub>n</sub>²)</div><div class="f">ω² = ω₀² + 2αθ</div></div>
-      <div class="card"><h3>Vectorial (puntos de un sólido)</h3><div class="f">v<sub>P</sub> = v<sub>cm</sub> + ω × r</div><div class="f">a<sub>P</sub> = a<sub>cm</sub> + α × r − ω²r</div><p>r va del CM (o del punto fijo) a P. Recuerda: k × i = j, k × j = −i.</p></div>
+    <p>Cuando un sólido gira, <b>todos sus puntos tienen la misma velocidad angular <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega</annotation></semantics></math></span> y la misma aceleración angular <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span></b>. Lo que cambia de un punto a otro es la distancia <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> al eje: cuanto más lejos, más rápido va.</p>
+    <div class="fx">
+      <h4>De angular a lineal</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>=</mo><mi>ω</mi><mi>R</mi><mspace width="2em"/><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mi>R</mi><mspace width="2em"/><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>R</mi><mspace width="2em"/><mi>a</mi><mo>=</mo><msqrt><mrow><msubsup><mi>a</mi><mi>t</mi><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup><mo>+</mo><msubsup><mi>a</mi><mi>n</mi><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex"> v=\omega R\qquad a_t=\alpha R\qquad a_n=\omega^2 R\qquad a=\sqrt{a_t^{\,2}+a_n^{\,2}} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>: velocidad del punto. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">a_t</annotation></semantics></math></span>: aceleración tangencial (cambia el módulo de la velocidad). <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_n</annotation></semantics></math></span>: aceleración normal o centrípeta (apunta al eje, cambia la dirección). <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>: distancia del punto al eje.</dd>
+        <dt>Para qué sirve</dt><dd>Para pasar de un dato de un punto a otro punto del mismo sólido.</dd>
+        <dt>Cuándo usarla</dt><dd>Boletín 3 (bicicleta), 4 (disco que frena) y siempre que relaciones el giro con el avance.</dd>
+        <dt>Ojo</dt><dd>“El módulo de la velocidad decrece a 1 m/s²” es <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">a_t</annotation></semantics></math></span>, no la aceleración total.</dd>
+      </dl>
     </div>
-    <div class="warn"><b>Signo de ω:</b> antihorario = +k, horario = −k (con x a la derecha e y hacia arriba). Mira bien los ejes del dibujo: en el ejercicio 14 X va a la izquierda.</div>
+    <div class="fx">
+      <h4>Movimiento circular uniformemente acelerado</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub><mo>+</mo><mi>α</mi><mi>t</mi><mspace width="2em"/><mi>θ</mi><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>α</mi><msup><mi>t</mi><mn>2</mn></msup><mspace width="2em"/><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>ω</mi><mn>0</mn><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup><mo>+</mo><mn>2</mn><mi>α</mi><mtext> </mtext><mi>θ</mi></mrow><annotation encoding="application/x-tex"> \omega=\omega_0+\alpha t\qquad \theta=\theta_0+\omega_0 t+\frac{1}{2}\alpha t^2\qquad \omega^2=\omega_0^{\,2}+2\alpha\,\theta </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Para qué sirve</dt><dd>Igual que el MRUA pero girando: si <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> es constante, relaciona ángulo, tiempo y velocidad angular.</dd>
+        <dt>Cuándo usarla</dt><dd>Cuando te dan vueltas o tiempo y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> es constante. La tercera es la útil cuando no hay tiempo.</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Velocidad y aceleración de un punto cualquiera (forma vectorial)</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mi>P</mi></msub><mo>=</mo><msub><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>+</mo><mover accent="true"><mi>ω</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex"> \vec v_P=\vec v_{cm}+\vec\omega\times\vec r </annotation></semantics></math></span></div>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mi>P</mi></msub><mo>=</mo><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>+</mo><mover accent="true"><mi>α</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mtext> </mtext><mover accent="true"><mi>r</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex"> \vec a_P=\vec a_{cm}+\vec\alpha\times\vec r-\omega^2\,\vec r </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>r</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec r</annotation></semantics></math></span>: vector que va del CM (o del punto fijo) al punto P. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>ω</mi><mo>⃗</mo></mover><mo>=</mo><mi>ω</mi><mtext> </mtext><mover accent="true"><mi>k</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec\omega=\omega\,\vec k</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>α</mi><mo>⃗</mo></mover><mo>=</mo><mi>α</mi><mtext> </mtext><mover accent="true"><mi>k</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec\alpha=\alpha\,\vec k</annotation></semantics></math></span>.</dd>
+        <dt>Para qué sirve</dt><dd>Para dar la velocidad o aceleración de un punto <b>como vector</b> (con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>i</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec i</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>j</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec j</annotation></semantics></math></span>), que es como lo piden en el examen.</dd>
+        <dt>Cuándo usarla</dt><dd>Boletín 14 (punto A del disco), 10d y 16c (CM de la barra), examen 2025 P1d y P2b. Si el sólido gira en torno a un punto fijo O, usa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mi>O</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\vec v_{O}=0</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>r</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec r</annotation></semantics></math></span> desde O.</dd>
+        <dt>Signos</dt><dd>Con x a la derecha e y hacia arriba: giro antihorario = <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mover accent="true"><mi>k</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">+\vec k</annotation></semantics></math></span>, horario = <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mover accent="true"><mi>k</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">-\vec k</annotation></semantics></math></span>.</dd>
+      </dl>
+      <div class="ex"><b>Producto vectorial que vas a usar siempre:</b>
+        <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>=</mo><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mspace width="2em"/><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo>=</mo><mo>−</mo><mover accent="true"><mi>i</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex"> \vec k\times\vec i=\vec j\qquad \vec k\times\vec j=-\vec i </annotation></semantics></math></span>
+        Ejemplo: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>ω</mi><mo>⃗</mo></mover><mo>=</mo><mo>−</mo><mn>4</mn><mtext> </mtext><mover accent="true"><mi>k</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec\omega=-4\,\vec k</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>=</mo><mn>0,5</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec r=0{,}5\,\vec i</annotation></semantics></math></span> dan <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>ω</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>=</mo><mo>−</mo><mn>4</mn><mo>⋅</mo><mn>0,5</mn><mtext> </mtext><mo stretchy="false">(</mo><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec\omega\times\vec r=-4\cdot 0{,}5\,(\vec k\times\vec i)=-2\,\vec j</annotation></semantics></math></span>.</div>
+    </div>
   </div></details>
 
-  <details class="acc"><summary><span class="num">3</span>Momento de una fuerza y 2.ª ley de rotación</summary><div class="in">
-    <div class="grid">
-      <div class="card"><h3>Momento</h3><div class="f">M = r × F   |M| = F · d<sub>⊥</sub></div><p>d<sub>⊥</sub> = brazo: distancia del punto a la recta de la fuerza. Una fuerza que pasa por el punto no da momento.</p><div class="f">M<sub>z</sub> = x·F<sub>y</sub> − y·F<sub>x</sub></div></div>
-      <div class="card"><h3>Las dos ecuaciones</h3><div class="f">ΣF = M·a<sub>cm</sub></div><div class="f">ΣM = I·α</div><p>Los momentos se toman respecto al <b>CM</b> o a un <b>punto fijo</b> (articulación, eje de polea). Respecto a otro punto no vale.</p></div>
+  <details class="acc"><summary><span class="num">3</span>Momento de una fuerza</summary><div class="in">
+    <p>El momento mide cuánto hace girar una fuerza. Depende de tres cosas: lo grande que es la fuerza, lo lejos del eje que se aplica y el ángulo.</p>
+    <div class="fx">
+      <h4>Momento respecto a un punto O</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>M</mi><mo>⃗</mo></mover><mi>O</mi></msub><mo>=</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mspace width="2em"/><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>M</mi><mo>⃗</mo></mover><mi>O</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi>r</mi><mtext> </mtext><mi>F</mi><mtext> </mtext><mi>sin</mi><mo>⁡</mo><mi>φ</mi><mo>=</mo><mi>F</mi><mo>⋅</mo><msub><mi>d</mi><mo>⊥</mo></msub></mrow><annotation encoding="application/x-tex"> \vec M_O=\vec r\times\vec F\qquad |\vec M_O|=r\,F\,\sin\varphi=F\cdot d_\perp </annotation></semantics></math></span></div>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>z</mi></msub><mo>=</mo><mi>x</mi><mtext> </mtext><msub><mi>F</mi><mi>y</mi></msub><mo>−</mo><mi>y</mi><mtext> </mtext><msub><mi>F</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex"> M_z=x\,F_y-y\,F_x </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec r=(x, y)</annotation></semantics></math></span>: vector de O al punto donde se aplica la fuerza. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msub><mi>F</mi><mi>x</mi></msub><mo separator="true">,</mo><msub><mi>F</mi><mi>y</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec F=(F_x, F_y)</annotation></semantics></math></span>: la fuerza. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mo>⊥</mo></msub></mrow><annotation encoding="application/x-tex">d_\perp</annotation></semantics></math></span>: brazo, distancia perpendicular de O a la recta de la fuerza.</dd>
+        <dt>Para qué sirve</dt><dd>Para calcular cuánto acelera el giro (con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>M</mi><mo>=</mo><mi>I</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\sum M=I\alpha</annotation></semantics></math></span>) o para la condición de equilibrio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum M=0</annotation></semantics></math></span>.</dd>
+        <dt>Cuándo usarla</dt><dd>En cualquier problema con giro. La forma <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>z</mi></msub><mo>=</mo><mi>x</mi><msub><mi>F</mi><mi>y</mi></msub><mo>−</mo><mi>y</mi><msub><mi>F</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">M_z=xF_y-yF_x</annotation></semantics></math></span> es la más segura cuando la fuerza está inclinada (examen 2025 P1b).</dd>
+        <dt>Ojo</dt><dd>Una fuerza cuya recta pasa por O no da momento: por eso la reacción de una articulación desaparece al tomar momentos en ella.</dd>
+      </dl>
+      <div class="ex"><b>Ejemplo (examen 2025 P1):</b> fuerza en <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">(</mo><mn>0,5</mn><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>0,5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C=(0{,}5;\ -0{,}5)</annotation></semantics></math></span> m con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>13</mn><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>7,5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec F=(-13;\ -7{,}5)</annotation></semantics></math></span> N:
+        <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>z</mi></msub><mo>=</mo><mn>0,5</mn><mo>⋅</mo><mo stretchy="false">(</mo><mo>−</mo><mn>7,5</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0,5</mn><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mo>−</mo><mn>13</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>10,2</mn><mtext> N⋅m  </mtext><mo stretchy="false">(</mo><mtext>horario</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex"> M_z=0{,}5\cdot(-7{,}5)-(-0{,}5)\cdot(-13)=-10{,}2\ \text{N·m}\ \ (\text{horario}) </annotation></semantics></math></span></div>
     </div>
   </div></details>
 
-  <details class="acc"><summary><span class="num">4</span>Momento de inercia y Steiner</summary><div class="in">
-    <p>Mide lo que cuesta cambiar la rotación de un cuerpo. Depende de la masa y de lo lejos que esté del eje. Se mide en kg·m².</p>
+  <details class="acc"><summary><span class="num">4</span>Las dos ecuaciones de la dinámica</summary><div class="in">
+    <p>Un sólido necesita dos ecuaciones: una para el movimiento de su centro de masas y otra para el giro.</p>
+    <div class="fx">
+      <h4>Traslación y rotación</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><msub><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mrow><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>M</mi><mtext> </mtext><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mspace width="2em"/><mspace width="2em"/><mo>∑</mo><mi>M</mi><mo>=</mo><mi>I</mi><mtext> </mtext><mi>α</mi></mrow><annotation encoding="application/x-tex"> \sum\vec F_{ext}=M\,\vec a_{cm}\qquad\qquad \sum M=I\,\alpha </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">\sum M</annotation></semantics></math></span>: suma de los momentos de todas las fuerzas externas. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span>: momento de inercia respecto al mismo punto. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>: aceleración angular.</dd>
+        <dt>Para qué sirve</dt><dd>La primera da aceleraciones lineales y fuerzas; la segunda da <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> o fuerzas que hacen girar.</dd>
+        <dt>Respecto a qué punto</dt><dd>Los momentos se toman <b>respecto al CM</b> o <b>respecto a un punto fijo</b> (articulación, eje de una polea). Respecto a otro punto cualquiera esta fórmula no vale.</dd>
+      </dl>
+    </div>
+    <div class="tblwrap"><table>
+      <tr><th>Cuerpo</th><th>Qué hace</th><th>Ecuaciones</th><th>Ejemplos</th></tr>
+      <tr><td>Bloque, masa colgada</td><td>Solo se traslada</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\sum F=ma</annotation></semantics></math></span></td><td>Boletín 5, 9</td></tr>
+      <tr><td>Polea, barra articulada</td><td>Solo gira en un eje fijo</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><msub><mi>I</mi><mi>O</mi></msub><mi>α</mi></mrow><annotation encoding="application/x-tex">\sum M_O=I_O\alpha</annotation></semantics></math></span> (y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mi>M</mi><msub><mi>a</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum F=Ma_{cm}</annotation></semantics></math></span> para la reacción)</td><td>Boletín 8, 10, 16, examen P1</td></tr>
+      <tr><td>Rueda, yoyó, esfera</td><td>Se traslada y gira</td><td>Las dos, con momentos en el CM</td><td>Boletín 11–15, examen P2</td></tr>
+    </table></div>
+    <div class="fx">
+      <h4>Momento angular</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>L</mi><mo>⃗</mo></mover><mo>=</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>×</mo><mi>m</mi><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mspace width="2em"/><mi>L</mi><mo>=</mo><mi>I</mi><mtext> </mtext><mi>ω</mi><mspace width="2em"/><mo>∑</mo><mi>M</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>L</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex"> \vec L=\vec r\times m\vec v\qquad L=I\,\omega\qquad \sum M=\frac{dL}{dt} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Para qué sirve</dt><dd>Si el momento externo es cero, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> se conserva: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><msub><mi>ω</mi><mn>1</mn></msub><mo>=</mo><msub><mi>I</mi><mn>2</mn></msub><msub><mi>ω</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">I_1\omega_1=I_2\omega_2</annotation></semantics></math></span>. En los boletines no sale, pero está en tus apuntes y puede caer en teoría.</dd>
+      </dl>
+    </div>
+  </div></details>
+
+  <details class="acc"><summary><span class="num">5</span>Momento de inercia y teorema de Steiner</summary><div class="in">
+    <p>El momento de inercia es a la rotación lo que la masa a la traslación: cuanto mayor, más cuesta hacerlo girar. Depende de la masa y de lo lejos del eje que esté. Se mide en kg·m².</p>
+    <div class="fx">
+      <h4>Definición</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><msubsup><mi>r</mi><mn>1</mn><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msubsup><mi>r</mi><mn>2</mn><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub><msubsup><mi>r</mi><mi>n</mi><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>m</mi><mi>i</mi></msub><mtext> </mtext><msubsup><mi>r</mi><mi>i</mi><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex"> I=m_1r_1^{\,2}+m_2r_2^{\,2}+\dots+m_nr_n^{\,2}=\sum_{i=1}^{n} m_i\,r_i^{\,2} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>r</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>r</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">r_1, r_2, \dots, r_n</annotation></semantics></math></span>: distancia de cada masa al eje de giro. El sumatorio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>m</mi><mi>i</mi></msub><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sum_{i=1}^{n} m_i r_i^2</annotation></semantics></math></span> significa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msubsup><mi>r</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>m</mi><mi>n</mi></msub><msubsup><mi>r</mi><mi>n</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">m_1r_1^2+m_2r_2^2+\dots+m_nr_n^2</annotation></semantics></math></span>.</dd>
+        <dt>En la práctica</dt><dd>No se calcula con la integral: te dan el de cada pieza (o lo tienes en la tabla) y lo trasladas con Steiner.</dd>
+      </dl>
+    </div>
     <div class="grid">
       <div class="card"><h3>Los que tienes que reconocer</h3><table>
-        <tr><td>Partícula a distancia d</td><td class="n">m d²</td></tr>
-        <tr><td>Barra, eje por el centro</td><td class="n">ML²/12</td></tr>
-        <tr><td>Barra, eje por un extremo</td><td class="n">ML²/3</td></tr>
-        <tr><td>Disco / cilindro macizo</td><td class="n">MR²/2</td></tr>
-        <tr><td>Aro / cilindro hueco</td><td class="n">MR²</td></tr>
-        <tr><td>Esfera maciza</td><td class="n">2MR²/5</td></tr></table></div>
-      <div class="card"><h3>Teorema de Steiner</h3><div class="f">I<sub>O</sub> = I<sub>cm</sub> + M·d²</div><p>d = distancia del CM de la pieza al eje O. Con varias piezas, calcula cada una respecto a O y suma.</p><p>Ejemplo examen 2025: barra 2m de longitud 2L con O en su centro + barra m colgando de B → I<sub>O</sub> = 2mL².</p></div>
+        <tr><td>Partícula a distancia d</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mtext> </mtext><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m\,d^2</annotation></semantics></math></span></td></tr>
+        <tr><td>Barra, eje por el centro</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>M</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mn>12</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{ML^2}{12}</annotation></semantics></math></span></td></tr>
+        <tr><td>Barra, eje por un extremo</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>M</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{ML^2}{3}</annotation></semantics></math></span></td></tr>
+        <tr><td>Disco o cilindro macizo</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{MR^2}{2}</annotation></semantics></math></span></td></tr>
+        <tr><td>Aro o cilindro hueco</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">MR^2</annotation></semantics></math></span></td></tr>
+        <tr><td>Esfera maciza</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>2</mn><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><mn>5</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{2MR^2}{5}</annotation></semantics></math></span></td></tr></table></div>
+      <div class="fx" style="margin:0">
+        <h4>Teorema de Steiner</h4>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>O</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>+</mo><mi>M</mi><mtext> </mtext><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex"> I_O=I_{cm}+M\,d^2 </annotation></semantics></math></span></div>
+        <dl>
+          <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{cm}</annotation></semantics></math></span>: momento respecto a un eje por el CM de la pieza. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span>: distancia entre ese eje y el eje O (paralelos).</dd>
+          <dt>Para qué sirve</dt><dd>Para pasar el momento de inercia de una pieza a la articulación donde gira.</dd>
+          <dt>Cuándo usarla</dt><dd>Siempre en barras articuladas: boletín 8, 10, 16 y examen P1a.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="ex"><b>Varias piezas:</b> calcula cada una respecto a O y suma: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>O</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>O</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>I</mi><mrow><mi>O</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">I_O=I_{O,1}+I_{O,2}+\dots</annotation></semantics></math></span><br>
+      Examen 2025: barra AB (2m, 2L) con O en su centro y barra BC (m, L) cuyo CM está a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><msup><mi>L</mi><mn>2</mn></msup><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">d^2=L^2+\tfrac{L^2}{4}</annotation></semantics></math></span> de O:
+      <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>O</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>m</mi><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>12</mn></mfrac><mo>+</mo><mrow><mo fence="true">[</mo><mfrac><mrow><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mn>12</mn></mfrac><mo>+</mo><mi>m</mi><mrow><mo fence="true">(</mo><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><mfrac><msup><mi>L</mi><mn>2</mn></msup><mn>4</mn></mfrac><mo fence="true">)</mo></mrow><mo fence="true">]</mo></mrow><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex"> I_O=\frac{2m(2L)^2}{12}+\left[\frac{mL^2}{12}+m\left(L^2+\frac{L^2}{4}\right)\right]=\frac{2}{3}mL^2+\frac{4}{3}mL^2=2mL^2 </annotation></semantics></math></span></div>
+  </div></details>
+
+  <details class="acc"><summary><span class="num">6</span>Energía</summary><div class="in">
+    <p>Si te piden una <b>velocidad después de bajar una altura o de girar un ángulo</b>, casi siempre es más rápido usar energía que calcular aceleraciones.</p>
+    <div class="fx">
+      <h4>Energía cinética de un sólido</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><mtext> </mtext><msubsup><mi>v</mi><mrow><mi>c</mi><mi>m</mi></mrow><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mtext> </mtext><msup><mi>ω</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex"> E_c=\frac{1}{2}M\,v_{cm}^{\,2}+\frac{1}{2}I_{cm}\,\omega^2 </annotation></semantics></math></span></div>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mi>O</mi></msub><mtext> </mtext><msup><mi>ω</mi><mn>2</mn></msup><mspace width="1em"/><mtext>(si gira alrededor de un punto fijo O)</mtext></mrow><annotation encoding="application/x-tex"> E_c=\frac{1}{2}I_O\,\omega^2\quad\text{(si gira alrededor de un punto fijo O)} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Para qué sirve</dt><dd>La primera suma la energía de avanzar y la de girar (ruedas, yoyó). La segunda es más corta para barras articuladas.</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Conservación de la energía mecánica</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>g</mi><mtext> </mtext><msub><mi>h</mi><mrow><mi>c</mi><mi>m</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>c</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>M</mi><mi>g</mi><mtext> </mtext><msub><mi>h</mi><mrow><mi>c</mi><mi>m</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>c</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex"> M g\,h_{cm,1}+E_{c,1}=M g\,h_{cm,2}+E_{c,2} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Cuándo vale</dt><dd>Si no hay rozamiento que disipe. Rodar sin deslizar <b>no</b> disipa (el rozamiento es estático), así que también vale.</dd>
+        <dt>Cuándo usarla</dt><dd>Boletín 5, 8b, 10f, 11b, 13, 16c; examen P1c.</dd>
+        <dt>Ojo</dt><dd>La altura es la del <b>centro de masas</b>, no la del extremo.</dd>
+      </dl>
+      <div class="ex"><b>Ejemplo (boletín 13):</b> esfera que rueda desde una altura h, con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>2</mn><mn>5</mn></mfrac></mstyle><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I_{cm}=\tfrac25MR^2</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>v</mi><mi mathvariant="normal">/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">\omega=v/R</annotation></semantics></math></span>:
+        <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>g</mi><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup><mo>⋅</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>R</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mn>7</mn><mn>10</mn></mfrac><mi>M</mi><msup><mi>v</mi><mn>2</mn></msup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mn>10</mn><mi>g</mi><mi>h</mi></mrow><mn>7</mn></mfrac></msqrt></mrow><annotation encoding="application/x-tex"> Mgh=\frac12Mv^2+\frac12\cdot\frac25MR^2\cdot\frac{v^2}{R^2}=\frac{7}{10}Mv^2\ \Rightarrow\ v=\sqrt{\frac{10gh}{7}} </annotation></semantics></math></span></div>
     </div>
   </div></details>
 
-  <details class="acc"><summary><span class="num">5</span>Energía y momento angular</summary><div class="in">
-    <div class="grid">
-      <div class="card"><h3>Energía cinética</h3><div class="f">E<sub>c</sub> = ½Mv<sub>cm</sub>² + ½I<sub>cm</sub>ω²</div><div class="f">E<sub>c</sub> = ½I<sub>O</sub>ω²  (gira en eje fijo O)</div></div>
-      <div class="card"><h3>Conservación</h3><div class="f">Mg·h<sub>cm,1</sub> + E<sub>c,1</sub> = Mg·h<sub>cm,2</sub> + E<sub>c,2</sub></div><p>Vale si no hay rozamiento que disipe. Rodar sin deslizar no disipa. La altura es la <b>del CM</b>.</p></div>
-      <div class="card"><h3>Momento angular</h3><div class="f">L = r × mv   L = I·ω</div><p>Si no hay momento externo, L se conserva.</p></div>
+  <details class="acc"><summary><span class="num">7</span>Rodadura, poleas y rozamiento</summary><div class="in">
+    <div class="fx">
+      <h4>Rodar sin deslizar</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mi>ω</mi><mi>R</mi><mspace width="2em"/><msub><mi>a</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mi>α</mi><mi>R</mi></mrow><annotation encoding="application/x-tex"> v_{cm}=\omega R\qquad a_{cm}=\alpha R </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>El punto que toca el suelo no se mueve (velocidad cero) y el de arriba va a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>v</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2v_{cm}</annotation></semantics></math></span>.</dd>
+        <dt>Para qué sirve</dt><dd>Es la ecuación que te falta para cerrar el sistema: une la ecuación de traslación con la de rotación.</dd>
+        <dt>El rozamiento</dt><dd>Es <b>estático</b>: es una incógnita más (no vale <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">\mu N</annotation></semantics></math></span>) y no hace trabajo. Solo se usa <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>R</mi></msub><mo>≤</mo><msub><mi>μ</mi><mi>e</mi></msub><mi>N</mi></mrow><annotation encoding="application/x-tex">F_R\le\mu_e N</annotation></semantics></math></span> para comprobar si desliza (boletín 15b).</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Atajo para un plano inclinado</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><msub><mi>I</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mrow><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mspace width="2em"/><mi>a</mi><mo>=</mo><mfrac><mrow><mi>g</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow></mfrac><mspace width="2em"/><msub><mi>F</mi><mi>R</mi></msub><mo>=</mo><mfrac><mi>c</mi><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow></mfrac><mtext> </mtext><mi>M</mi><mi>g</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi><mspace width="2em"/><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>g</mi><mi>h</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex"> c=\frac{I_{cm}}{MR^2}\qquad a=\frac{g\sin\theta}{1+c}\qquad F_R=\frac{c}{1+c}\,Mg\sin\theta\qquad v=\sqrt{\frac{2gh}{1+c}} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Valores de c</dt><dd>Esfera <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>2</mn><mn>5</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">c=\tfrac25</annotation></semantics></math></span>, cilindro macizo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">c=\tfrac12</annotation></semantics></math></span>, aro <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math></span>.</dd>
+        <dt>Para qué sirve</dt><dd>Comprobar en segundos el resultado de boletín 12 y 13. En el examen, plantea las ecuaciones y usa el atajo solo para verificar.</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Polea con masa</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mtext> </mtext><mi>R</mi><mo>=</mo><mi>I</mi><mtext> </mtext><mi>α</mi><mo>=</mo><mi>I</mi><mtext> </mtext><mfrac><mi>a</mi><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex"> (T_1-T_2)\,R=I\,\alpha=I\,\frac{a}{R} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>Las tensiones a cada lado son <b>distintas</b>; su diferencia es lo que hace girar la polea.</dd>
+        <dt>Cuándo usarla</dt><dd>Boletín 9. Escribe <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\sum F=ma</annotation></semantics></math></span> para cada bloque y esta para la polea, y suma las tres: las tensiones se cancelan.</dd>
+      </dl>
     </div>
   </div></details>
 
-  <details class="acc"><summary><span class="num">6</span>Ligaduras y estática</summary><div class="in">
-    <ul>
-      <li><b>Rueda sin deslizar / cuerda que no resbala:</b> v<sub>cm</sub> = ωR, a<sub>cm</sub> = αR. El punto de contacto tiene v = 0.</li>
-      <li><b>Rozamiento en rodadura:</b> es estático. Es una incógnita (no μN) y no hace trabajo. Solo vale F<sub>R</sub> ≤ μ<sub>e</sub>N para ver si desliza.</li>
-      <li><b>Polea con masa:</b> tensiones distintas a cada lado (T₁ ≠ T₂).</li>
-      <li><b>Articulación:</b> el CM describe un círculo de radio d: a<sub>t</sub> = αd, a<sub>n</sub> = ω²d hacia O.</li>
-      <li><b>Estática:</b> ΣF = 0 y ΣM = 0 respecto a cualquier punto. Elige el que anule más incógnitas.</li>
-    </ul>
+  <details class="acc"><summary><span class="num">8</span>Estática</summary><div class="in">
+    <div class="fx">
+      <h4>Condiciones de equilibrio</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mo>=</mo><mn>0</mn><mspace width="2em"/><mspace width="2em"/><mo>∑</mo><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex"> \sum\vec F=0\qquad\qquad \sum M=0 </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>El cuerpo no se traslada ni gira. Separa la primera en <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum F_x=0</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum F_y=0</annotation></semantics></math></span>.</dd>
+        <dt>Truco</dt><dd>En equilibrio puedes tomar momentos respecto a <b>cualquier</b> punto: elige el que anule más incógnitas.</dd>
+        <dt>Cuándo usarla</dt><dd>Boletín 6 (escalera), 7 (esfera colgada) y 16a (tensión de la cuerda).</dd>
+      </dl>
+    </div>
   </div></details>
 
   <h2>Receta: los 5 tipos de problema</h2>
   <div class="grid">
-    <div class="card"><h3 class="g1">Centro de masas y cinemática</h3><p>Ej. 1–4. Partícula en el centro de cada pieza; v = ωR; dato de un punto → ω o α → otro punto.</p></div>
-    <div class="card"><h3 class="g2">Estática</h3><p>Ej. 6–7. ΣF = 0, ΣM = 0 en el punto con más incógnitas; para rangos de μ, F<sub>R</sub> ≤ μN.</p></div>
-    <div class="card"><h3 class="g3">Cuerdas y poleas</h3><p>Ej. 5, 9, 11. ΣF = ma en bloques, ΣM = Iα en la polea, a = αR, suma ecuaciones para cancelar tensiones.</p></div>
-    <div class="card"><h3 class="g4">Rodadura</h3><p>Ej. 12–15, examen P2. ΣF = Ma y ΣM<sub>cm</sub> = Iα con F<sub>R</sub> incógnita; o energía. Atajo con I = cMR²: a = g senθ/(1+c).</p></div>
+    <div class="card"><h3 class="g1">Centro de masas y cinemática</h3><p>Boletín 1–4. Una partícula en el centro de cada pieza; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>ω</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">v=\omega R</annotation></semantics></math></span>. Con el dato de un punto sacas <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega</annotation></semantics></math></span> o <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> y la aplicas a otro punto.</p></div>
+    <div class="card"><h3 class="g2">Estática</h3><p>Boletín 6–7. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum F=0</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum M=0</annotation></semantics></math></span> en el punto con más incógnitas. Para un rango de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>R</mi></msub><mo>≤</mo><mi>μ</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">F_R\le\mu N</annotation></semantics></math></span>.</p></div>
+    <div class="card"><h3 class="g3">Cuerdas y poleas</h3><p>Boletín 5, 9, 11. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\sum F=ma</annotation></semantics></math></span> en los bloques, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>M</mi><mo>=</mo><mi>I</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\sum M=I\alpha</annotation></semantics></math></span> en la polea, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>α</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">a=\alpha R</annotation></semantics></math></span>. Suma las ecuaciones para que se cancelen las tensiones.</p></div>
+    <div class="card"><h3 class="g4">Rodadura</h3><p>Boletín 12–15, examen P2. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mi>M</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\sum F=Ma</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>M</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mi>I</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\sum M_{cm}=I\alpha</annotation></semantics></math></span> con el rozamiento como incógnita y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>α</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">a=\alpha R</annotation></semantics></math></span>; o energía.</p></div>
     <div class="card wide"><h3 class="g5">Barra articulada (la que más puntúa)</h3>
       <ol class="steps">
-        <li><b>CM</b> de la estructura y su posición respecto a O.</li>
-        <li><b>I<sub>O</sub></b> con Steiner sumando las piezas.</li>
-        <li><b>α</b> con ΣM<sub>O</sub> = I<sub>O</sub>α (la reacción de O no da momento; cuidado con los signos).</li>
-        <li><b>ω</b> en otra posición por energía: ½I<sub>O</sub>ω₁² + Mgh₁ = ½I<sub>O</sub>ω₂² + Mgh₂.</li>
-        <li><b>Reacción</b>: R + ΣF<sub>ext</sub> = M·a<sub>cm</sub>, con a<sub>cm</sub> = α × r<sub>cm</sub> − ω²r<sub>cm</sub>.</li>
+        <li><b>CM</b> de la estructura y su posición respecto a la articulación O.</li>
+        <li><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">I_O</annotation></semantics></math></span></b> con Steiner, sumando las piezas.</li>
+        <li><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span></b> con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><msub><mi>I</mi><mi>O</mi></msub><mtext> </mtext><mi>α</mi></mrow><annotation encoding="application/x-tex">\sum M_O=I_O\,\alpha</annotation></semantics></math></span>. La reacción de O no da momento.</li>
+        <li><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega</annotation></semantics></math></span></b> en otra posición por energía: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>I</mi><mi>O</mi></msub><msubsup><mi>ω</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mi>M</mi><mi>g</mi><msub><mi>h</mi><mn>1</mn></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>I</mi><mi>O</mi></msub><msubsup><mi>ω</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>M</mi><mi>g</mi><msub><mi>h</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\tfrac12I_O\omega_1^2+Mgh_1=\tfrac12I_O\omega_2^2+Mgh_2</annotation></semantics></math></span>.</li>
+        <li><b>Reacción</b>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>R</mi><mo>⃗</mo></mover><mo>+</mo><mo>∑</mo><msub><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mrow><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>M</mi><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\vec R+\sum\vec F_{ext}=M\vec a_{cm}</annotation></semantics></math></span>, con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mover accent="true"><mi>α</mi><mo>⃗</mo></mover><mo>×</mo><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\vec a_{cm}=\vec\alpha\times\vec r_{cm}-\omega^2\vec r_{cm}</annotation></semantics></math></span>.</li>
       </ol></div>
   </div>
 
   <h2>Errores que más bajan nota</h2>
   <div class="card"><ul>
-    <li>Misma tensión a ambos lados de una polea con masa.</li>
-    <li>Poner F<sub>R</sub> = μN cuando rueda sin deslizar.</li>
-    <li>Olvidar Steiner al pasar el I de la barra a la articulación.</li>
-    <li>En energía, usar la altura del extremo en vez de la del CM.</li>
-    <li>Olvidar la parte −ω²r de la aceleración al calcular reacciones.</li>
-    <li>No razonar: el examen dice que sin justificación no hay nota máxima. Escribe el diagrama de fuerzas y qué ecuación usas.</li>
+    <li>Poner la misma tensión a los dos lados de una polea con masa.</li>
+    <li>Usar <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>R</mi></msub><mo>=</mo><mi>μ</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">F_R=\mu N</annotation></semantics></math></span> cuando rueda sin deslizar.</li>
+    <li>Olvidar Steiner al pasar el momento de inercia de la barra a la articulación.</li>
+    <li>En la energía, usar la altura del extremo en vez de la del CM.</li>
+    <li>Olvidar el término <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mover accent="true"><mi>r</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">-\omega^2\vec r</annotation></semantics></math></span> al calcular reacciones.</li>
+    <li>No razonar: el examen dice que sin justificación no hay nota máxima. Dibuja el diagrama de fuerzas y di qué ecuación usas y por qué.</li>
   </ul></div>
 </section>
 
 <!-- =================== TEMA 5 =================== -->
 <section data-view="tema5" hidden>
   <h1>Tema 5 · Termodinámica</h1>
-  <p class="lead">Tres ideas mueven todo el tema: el calor que entra y sale (calorimetría), el primer principio ΔU = Q − W, y el segundo principio (ninguna máquina supera a Carnot).</p>
+  <p class="lead">Tres ideas mueven todo el tema: el calor que entra y sale de los cuerpos (calorimetría), el primer principio (la energía se conserva: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\Delta U=Q-W</annotation></semantics></math></span>) y el segundo principio (ninguna máquina puede superar a la de Carnot).</p>
 
-  <details class="acc" open><summary><span class="num">1</span>Conceptos básicos</summary><div class="in">
+  <div class="tip"><b>Cómo leer este tema:</b> igual que el Tema 4, cada fórmula lleva qué significa, para qué sirve y cuándo usarla. Los apartados van en el orden en que aparecen en el boletín.</div>
+
+  <details class="acc" open><summary><span class="num">1</span>Conceptos básicos y unidades</summary><div class="in">
     <ul>
-      <li><b>Sistema</b>: la parte que estudias. Se describe con p, V y T, unidas por la <b>ecuación de estado</b> f(p, V, T) = 0.</li>
+      <li><b>Sistema</b>: la parte que estudias. Se describe con presión <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, volumen <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> y temperatura <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>, unidas por la <b>ecuación de estado</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mi>V</mi><mo separator="true">,</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(p, V, T)=0</annotation></semantics></math></span>.</li>
       <li><b>Equilibrio termodinámico</b>: mecánico + químico + térmico; las variables no cambian con el tiempo.</li>
-      <li><b>Paredes</b>: adiabáticas (no dejan pasar calor) o diatérmanas (sí).</li>
+      <li><b>Paredes</b>: adiabáticas (no dejan pasar calor) o diatérmanas (sí lo dejan pasar).</li>
       <li><b>Principio cero</b>: si A está en equilibrio térmico con B y B con C, A lo está con C. Por eso existe la temperatura.</li>
-      <li><b>Unidades</b>: 1 atm = 1,013·10⁵ Pa; 1 bar = 10⁵ Pa; 1 cal = 4,18 J; 1 L = 10⁻³ m³; 1 atm·L = 101,3 J.</li>
     </ul>
-    <div class="warn"><b>Siempre en Kelvin:</b> T(K) = T(°C) + 273,15 en pV = nRT y en Carnot. En calorimetría (diferencias) da igual °C o K.</div>
+    <div class="fx">
+      <h4>Conversiones que vas a necesitar</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mtext>K</mtext><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi><msup><mo stretchy="false">(</mo><mo>∘</mo></msup><mtext>C</mtext><mo stretchy="false">)</mo><mo>+</mo><mn>273,15</mn></mrow><annotation encoding="application/x-tex"> T(\text{K})=T(^\circ\text{C})+273{,}15 </annotation></semantics></math></span></div>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mtext> atm</mtext><mo>=</mo><mn>1,013</mn><mo>⋅</mo><msup><mn>10</mn><mn>5</mn></msup><mtext> Pa</mtext><mspace width="2em"/><mn>1</mn><mtext> bar</mtext><mo>=</mo><msup><mn>10</mn><mn>5</mn></msup><mtext> Pa</mtext><mspace width="2em"/><mn>1</mn><mtext> cal</mtext><mo>=</mo><mn>4,18</mn><mtext> J</mtext><mspace width="2em"/><mn>1</mn><mtext> L</mtext><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mtext> </mtext><msup><mtext>m</mtext><mn>3</mn></msup></mrow><annotation encoding="application/x-tex"> 1\ \text{atm}=1{,}013\cdot10^5\ \text{Pa}\qquad 1\ \text{bar}=10^5\ \text{Pa}\qquad 1\ \text{cal}=4{,}18\ \text{J}\qquad 1\ \text{L}=10^{-3}\ \text{m}^3 </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Ojo</dt><dd>En <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV=nRT</annotation></semantics></math></span> y en Carnot, la temperatura <b>siempre en kelvin</b>. En calorimetría solo hay diferencias de temperatura, así que da igual °C o K.</dd>
+      </dl>
+    </div>
   </div></details>
 
   <details class="acc"><summary><span class="num">2</span>Calor y calorimetría</summary><div class="in">
-    <div class="grid">
-      <div class="card"><h3>Calentar sin cambio de fase</h3><div class="f">Q = m·c·ΔT</div><div class="f">Q = n·c'·ΔT  (c' molar)</div><p>Q &gt; 0 si el cuerpo absorbe, Q &lt; 0 si cede.</p></div>
-      <div class="card"><h3>Cambio de fase</h3><div class="f">Q = m·L</div><p>Durante la fusión o la ebullición la temperatura <b>no cambia</b>. Hielo-agua a 0 °C, agua-vapor a 100 °C.</p></div>
-      <div class="card"><h3>Calorímetro aislado</h3><div class="f">Σ Q = 0  ⟺  calor cedido = calor absorbido</div></div>
+    <p>El calor es energía que pasa de un cuerpo a otro por estar a distinta temperatura. Puede servir para calentar un cuerpo o para cambiarlo de fase (fundir, evaporar).</p>
+    <div class="fx">
+      <h4>Calentar o enfriar sin cambio de fase</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>m</mi><mtext> </mtext><mi>c</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mi>m</mi><mtext> </mtext><mi>c</mi><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>T</mi><mi>f</mi></msub><mo>−</mo><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mspace width="2em"/><mspace width="2em"/><mi>Q</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex"> Q=m\,c\,\Delta T=m\,c\,(T_f-T_i)\qquad\qquad Q=n\,c&#x27;\,\Delta T </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>: masa. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>: calor específico (agua 4,18 J/(g·K), hielo 2,1 J/(g·K)). <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>: moles. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">c&#x27;</annotation></semantics></math></span>: calor específico molar.</dd>
+        <dt>Signo</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q&gt;0</annotation></semantics></math></span> si el cuerpo absorbe calor (se calienta); <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q&lt;0</annotation></semantics></math></span> si lo cede (se enfría).</dd>
+        <dt>Cuándo usarla</dt><dd>Para cada cuerpo que cambia de temperatura: boletín termo 1, 2, 3, 5, 17 y examen P3.</dd>
+      </dl>
     </div>
-    <div class="card wide"><h3>Método para hielo + agua/vapor (pregunta segura de examen)</h3>
+    <div class="fx">
+      <h4>Cambio de fase</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>m</mi><mtext> </mtext><mi>L</mi></mrow><annotation encoding="application/x-tex"> Q=m\,L </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span>: calor latente. Fusión del hielo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>≈</mo><mn>333</mn></mrow><annotation encoding="application/x-tex">L_f\approx 333</annotation></semantics></math></span> J/g; vaporización del agua <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>v</mi></msub><mo>≈</mo><mn>2257</mn></mrow><annotation encoding="application/x-tex">L_v\approx 2257</annotation></semantics></math></span> J/g.</dd>
+        <dt>Qué significa</dt><dd>Mientras el hielo se funde (a 0 °C) o el agua hierve (a 100 °C) la temperatura <b>no cambia</b>: todo el calor se usa en cambiar de estado.</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Calorímetro aislado</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>Q</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn><mspace width="1em"/><mo>⟺</mo><mspace width="1em"/><mtext>calor cedido</mtext><mo>=</mo><mtext>calor absorbido</mtext></mrow><annotation encoding="application/x-tex"> Q_1+Q_2+\dots+Q_n=0\quad\Longleftrightarrow\quad\text{calor cedido}=\text{calor absorbido} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>No entra ni sale calor: lo que pierden los cuerpos calientes lo ganan los fríos.</dd>
+        <dt>Cuándo usarla</dt><dd>En todos los problemas de mezclas. Es la ecuación de la que despejas la temperatura final.</dd>
+      </dl>
+      <div class="ex"><b>Ejemplo (boletín termo 2):</b> 1 kg de cobre a 100 °C en 4 kg de agua a 0 °C:
+        <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>0,386</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>100</mn><mo>−</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>4,18</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>0</mn><mo stretchy="false">)</mo><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>T</mi><mo>=</mo><mfrac><mn>38,6</mn><mn>17,106</mn></mfrac><mo>=</mo><mn>2,26</mn><msup><mtext> </mtext><mo>∘</mo></msup><mtext>C</mtext></mrow><annotation encoding="application/x-tex"> 1\cdot0{,}386\,(100-T)=4\cdot4{,}18\,(T-0)\ \Rightarrow\ T=\frac{38{,}6}{17{,}106}=2{,}26\ ^\circ\text{C} </annotation></semantics></math></span></div>
+    </div>
+    <div class="card wide"><h3>Método para hielo + agua o vapor (pregunta casi segura en el examen)</h3>
       <ol class="steps">
-        <li>Calcula el calor que hace falta para llevar todo el hielo a 0 °C y fundirlo entero: Q<sub>hielo</sub> = m·c<sub>h</sub>·ΔT + m·L<sub>f</sub>.</li>
-        <li>Calcula el calor máximo que pueden dar lo caliente al bajar a 0 °C (con el vapor: condensar m·L<sub>v</sub> y luego enfriarse de 100 a 0).</li>
-        <li><b>Si lo caliente da menos</b> que Q<sub>hielo</sub>: queda hielo, T<sub>f</sub> = 0 °C, y masa fundida = calor disponible / L<sub>f</sub>.</li>
-        <li><b>Si da más</b>: se funde todo y planteas Σ Q = 0 con T<sub>f</sub> desconocida.</li>
-        <li>Comprueba que T<sub>f</sub> está entre las temperaturas iniciales y di la composición final (cuántos gramos de cada fase).</li>
+        <li>Calcula el calor necesario para llevar todo el hielo a 0 °C y fundirlo entero: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>h</mi><mi>i</mi><mi>e</mi><mi>l</mi><mi>o</mi></mrow></msub><mo>=</mo><mi>m</mi><mtext> </mtext><msub><mi>c</mi><mi>h</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>+</mo><mi>m</mi><mtext> </mtext><msub><mi>L</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">Q_{hielo}=m\,c_h\,\Delta T+m\,L_f</annotation></semantics></math></span>.</li>
+        <li>Calcula el calor máximo que pueden dar los cuerpos calientes al llegar a 0 °C. Con vapor: condensar (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msub><mi>L</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">mL_v</annotation></semantics></math></span>) y luego enfriar el agua de 100 a 0 °C.</li>
+        <li><b>Si dan menos</b> que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>h</mi><mi>i</mi><mi>e</mi><mi>l</mi><mi>o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{hielo}</annotation></semantics></math></span>: queda hielo, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>f</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_f=0</annotation></semantics></math></span> °C, y la masa fundida es (calor disponible) / <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">L_f</annotation></semantics></math></span>.</li>
+        <li><b>Si dan más</b>: se funde todo y planteas <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>Q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum Q=0</annotation></semantics></math></span> con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">T_f</annotation></semantics></math></span> como incógnita.</li>
+        <li>Comprueba que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">T_f</annotation></semantics></math></span> queda entre las temperaturas iniciales y da la composición final: cuántos gramos de cada fase.</li>
       </ol></div>
   </div></details>
 
   <details class="acc"><summary><span class="num">3</span>Trabajo y primer principio</summary><div class="in">
-    <div class="grid">
-      <div class="card"><h3>Trabajo</h3><div class="f">W = ∫ p dV</div><p>Es el área bajo la curva en p-V. Expansión: W &gt; 0 (lo hace el gas). Compresión: W &lt; 0. Depende del camino.</p></div>
-      <div class="card"><h3>Ciclos</h3><p>W<sub>ciclo</sub> = área encerrada. <b>Horario</b> → W &gt; 0 → motor. <b>Antihorario</b> → W &lt; 0 → frigorífico.</p></div>
-      <div class="card"><h3>Primer principio</h3><div class="f">ΔU = Q − W</div><p>U es función de estado (solo depende del estado). En un ciclo ΔU = 0, así que Q<sub>neto</sub> = W<sub>neto</sub>.</p></div>
+    <div class="fx">
+      <h4>Trabajo de un gas</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></msubsup><mi>p</mi><mtext> </mtext><mi>d</mi><mi>V</mi><mspace width="2em"/><mspace width="2em"/><mi>W</mi><mo>=</mo><mi>p</mi><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mtext>  si </mtext><mi>p</mi><mtext> es constante</mtext></mrow><annotation encoding="application/x-tex"> W=\int_{V_1}^{V_2}p\,dV\qquad\qquad W=p\,(V_2-V_1)\ \ \text{si }p\text{ es constante} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>Es el área bajo la curva en el diagrama p-V.</dd>
+        <dt>Signo</dt><dd>Expansión (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> aumenta): <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W&gt;0</annotation></semantics></math></span>, el gas hace trabajo. Compresión: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W&lt;0</annotation></semantics></math></span>, el entorno hace trabajo sobre el gas.</dd>
+        <dt>Ojo</dt><dd>El trabajo depende del camino: entre los mismos dos estados, caminos distintos dan trabajos distintos.</dd>
+        <dt>Ciclos</dt><dd>El trabajo neto es el área encerrada. Sentido <b>horario</b> → <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W&gt;0</annotation></semantics></math></span> → motor. <b>Antihorario</b> → <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W&lt;0</annotation></semantics></math></span> → frigorífico.</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Primer principio de la termodinámica</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex"> \Delta U=Q-W </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\Delta U</annotation></semantics></math></span>: variación de energía interna. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>: calor que recibe el gas. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>: trabajo que hace el gas.</dd>
+        <dt>Qué significa</dt><dd>La energía se conserva: el calor que entra se reparte entre subir la energía interna y hacer trabajo.</dd>
+        <dt>Para qué sirve</dt><dd>Si conoces dos de las tres cantidades, sacas la tercera. Lo usarás en casi todos los problemas de gases.</dd>
+        <dt>En un ciclo</dt><dd>Se vuelve al estado inicial, así que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta U=0</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mi>o</mi></mrow></msub><mo>=</mo><msub><mi>W</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mi>o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{neto}=W_{neto}</annotation></semantics></math></span>.</dd>
+      </dl>
     </div>
   </div></details>
 
-  <details class="acc"><summary><span class="num">4</span>Gas ideal y los 4 procesos</summary><div class="in">
-    <div class="grid">
-      <div class="card"><h3>Ecuación de estado</h3><div class="f">pV = nRT</div><p>R = 8,314 J/(mol·K) = 0,082 atm·L/(mol·K).</p></div>
-      <div class="card"><h3>Energía interna</h3><div class="f">ΔU = n·c'<sub>v</sub>·ΔT</div><p>Vale <b>en cualquier proceso</b> de gas ideal, aunque no sea a V constante.</p></div>
-      <div class="card"><h3>Mayer y γ</h3><div class="f">c'<sub>p</sub> − c'<sub>v</sub> = R   γ = c'<sub>p</sub>/c'<sub>v</sub></div><p>Monoatómico c'<sub>v</sub> = 3R/2 (γ = 5/3). Diatómico c'<sub>v</sub> = 5R/2 (γ = 1,4). De γ: c'<sub>v</sub> = R/(γ−1).</p></div>
+  <details class="acc"><summary><span class="num">4</span>Gas ideal</summary><div class="in">
+    <div class="fx">
+      <h4>Ecuación de estado</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mtext> </mtext><mi>V</mi><mo>=</mo><mi>n</mi><mtext> </mtext><mi>R</mi><mtext> </mtext><mi>T</mi></mrow><annotation encoding="application/x-tex"> p\,V=n\,R\,T </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>8,314</mn></mrow><annotation encoding="application/x-tex">R=8{,}314</annotation></semantics></math></span> J/(mol·K) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0,082</mn></mrow><annotation encoding="application/x-tex">=0{,}082</annotation></semantics></math></span> atm·L/(mol·K) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1,987</mn></mrow><annotation encoding="application/x-tex">=1{,}987</annotation></semantics></math></span> cal/(mol·K).</dd>
+        <dt>Para qué sirve</dt><dd>Para sacar la variable que falta de un estado. Truco: en lugar de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">nRT</annotation></semantics></math></span> puedes escribir <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">pV</annotation></semantics></math></span>, y al revés.</dd>
+      </dl>
     </div>
-    <div class="tblwrap"><table>
-      <tr><th>Proceso</th><th>Se cumple</th><th>W</th><th>Q</th><th>ΔU</th></tr>
-      <tr><td><b>Isóbaro</b> (p cte)</td><td class="n">V/T = cte</td><td class="n">pΔV = nRΔT</td><td class="n">n c'<sub>p</sub> ΔT</td><td class="n">n c'<sub>v</sub> ΔT</td></tr>
-      <tr><td><b>Isócoro</b> (V cte)</td><td class="n">p/T = cte</td><td class="n">0</td><td class="n">n c'<sub>v</sub> ΔT</td><td class="n">n c'<sub>v</sub> ΔT</td></tr>
-      <tr><td><b>Isotermo</b> (T cte)</td><td class="n">pV = cte</td><td class="n">nRT ln(V₂/V₁)</td><td class="n">= W</td><td class="n">0</td></tr>
-      <tr><td><b>Adiabático</b> (Q = 0)</td><td class="n">pV<sup>γ</sup> = cte<br>TV<sup>γ−1</sup> = cte</td><td class="n">(p₁V₁ − p₂V₂)/(γ−1)</td><td class="n">0</td><td class="n">−W</td></tr>
-      <tr><td><b>Politrópico</b></td><td class="n">pV<sup>k</sup> = cte</td><td class="n">(p₁V₁ − p₂V₂)/(k−1)</td><td class="n">ΔU + W</td><td class="n">n c'<sub>v</sub> ΔT</td></tr>
-    </table></div>
+    <div class="fx">
+      <h4>Energía interna</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex"> \Delta U=n\,c&#x27;_v\,\Delta T </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>En un gas ideal la energía interna solo depende de la temperatura.</dd>
+        <dt>Cuándo usarla</dt><dd>En <b>cualquier</b> proceso, aunque no sea a volumen constante. Es el error más común pensar que solo vale en isócoros.</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Relación de Mayer y coeficiente adiabático</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>c</mi><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>−</mo><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><mi>R</mi><mspace width="2em"/><mspace width="2em"/><mi>γ</mi><mo>=</mo><mfrac><msubsup><mi>c</mi><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mfrac><mspace width="2em"/><mspace width="2em"/><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><mfrac><mi>R</mi><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex"> c&#x27;_p-c&#x27;_v=R\qquad\qquad \gamma=\frac{c&#x27;_p}{c&#x27;_v}\qquad\qquad c&#x27;_v=\frac{R}{\gamma-1} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Valores típicos</dt><dd>Monoatómico: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>3</mn><mn>2</mn></mfrac></mstyle><mi>R</mi></mrow><annotation encoding="application/x-tex">c&#x27;_v=\tfrac32R</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>5</mn><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\gamma=\tfrac53</annotation></semantics></math></span>. Diatómico: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>5</mn><mn>2</mn></mfrac></mstyle><mi>R</mi></mrow><annotation encoding="application/x-tex">c&#x27;_v=\tfrac52R</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1,4</mn></mrow><annotation encoding="application/x-tex">\gamma=1{,}4</annotation></semantics></math></span>.</dd>
+        <dt>Para qué sirve</dt><dd>Muchos problemas solo te dan <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span> (boletín 7, 8, 10, 11, 15, 16, 18): con la tercera fórmula sacas <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mrow><annotation encoding="application/x-tex">c&#x27;_v</annotation></semantics></math></span>.</dd>
+      </dl>
+    </div>
+  </div></details>
+
+  <details class="acc"><summary><span class="num">5</span>Los procesos del gas ideal</summary><div class="in">
+    <p>Cada proceso tiene algo que se mantiene constante. Eso te dice qué relación usar entre estados y cómo calcular <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\Delta U</annotation></semantics></math></span>. Recuerda que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta U=n\,c&#x27;_v\,\Delta T</annotation></semantics></math></span> en todos.</p>
+    <div class="procs">
+      <div class="fx" style="margin:0"><h4>Isóbaro (p constante)</h4>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>T</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex"> \frac{V_1}{T_1}=\frac{V_2}{T_2} </annotation></semantics></math></span></div>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mi>p</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mspace width="2em"/><mi>Q</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex"> W=p\,\Delta V=nR\,\Delta T\qquad Q=n\,c&#x27;_p\,\Delta T </annotation></semantics></math></span></div>
+        <dl><dt>Ejemplos</dt><dd>Boletín 4, 6a, tramo 2→3 del 9.</dd></dl></div>
+      <div class="fx" style="margin:0"><h4>Isócoro (V constante)</h4>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>p</mi><mn>2</mn></msub><msub><mi>T</mi><mn>2</mn></msub></mfrac></mrow><annotation encoding="application/x-tex"> \frac{p_1}{T_1}=\frac{p_2}{T_2} </annotation></semantics></math></span></div>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mn>0</mn><mspace width="2em"/><mi>Q</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex"> W=0\qquad Q=\Delta U=n\,c&#x27;_v\,\Delta T </annotation></semantics></math></span></div>
+        <dl><dt>Ejemplos</dt><dd>Tramo 1→2 del 9, tramo CA del 10, simulacro 5.</dd></dl></div>
+      <div class="fx" style="margin:0"><h4>Isotermo (T constante)</h4>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex"> p_1V_1=p_2V_2 </annotation></semantics></math></span></div>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>0</mn><mspace width="2em"/><mi>Q</mi><mo>=</mo><mi>W</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi><mi>ln</mi><mo>⁡</mo><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex"> \Delta U=0\qquad Q=W=nRT\ln\frac{V_2}{V_1} </annotation></semantics></math></span></div>
+        <dl><dt>Ejemplos</dt><dd>Boletín 6b, 10, 11, 18.</dd></dl></div>
+      <div class="fx" style="margin:0"><h4>Adiabático (Q = 0)</h4>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msubsup><mi>V</mi><mn>1</mn><mi>γ</mi></msubsup><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msubsup><mi>V</mi><mn>2</mn><mi>γ</mi></msubsup><mspace width="2em"/><msub><mi>T</mi><mn>1</mn></msub><msubsup><mi>V</mi><mn>1</mn><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo>=</mo><msub><mi>T</mi><mn>2</mn></msub><msubsup><mi>V</mi><mn>2</mn><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex"> p_1V_1^{\gamma}=p_2V_2^{\gamma}\qquad T_1V_1^{\gamma-1}=T_2V_2^{\gamma-1} </annotation></semantics></math></span></div>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>0</mn><mspace width="2em"/><mi>W</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex"> Q=0\qquad W=-\Delta U=\frac{p_1V_1-p_2V_2}{\gamma-1} </annotation></semantics></math></span></div>
+        <dl><dt>Ejemplos</dt><dd>Boletín 6c, 8, 11, 15, 16 (arena “poco a poco” = adiabática reversible).</dd></dl></div>
+      <div class="fx" style="margin:0"><h4>Politrópico (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msup><mi>V</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">pV^k</annotation></semantics></math></span> constante)</h4>
+        <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mi>R</mi><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mspace width="2em"/><mi>Q</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex"> W=\frac{p_1V_1-p_2V_2}{k-1}=\frac{nR\,(T_1-T_2)}{k-1}\qquad Q=\Delta U+W </annotation></semantics></math></span></div>
+        <dl><dt>Cuándo</dt><dd>Cuando te dan una relación tipo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msup><mi>V</mi><mn>2</mn></msup><mo>=</mo><mtext>cte</mtext></mrow><annotation encoding="application/x-tex">pV^2=\text{cte}</annotation></semantics></math></span> (boletín 7). La adiabática es el caso <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">k=\gamma</annotation></semantics></math></span>.</dd></dl></div>
+    </div>
     <div class="machines">
       <div class="mach" style="grid-column:1/-1">
         <svg viewBox="0 0 340 210" role="img" aria-label="Los cuatro procesos en un diagrama p-V desde un mismo punto">
@@ -430,34 +679,62 @@ sub,sup{line-height:0}
           <path d="M120 90 Q170 128 300 150" fill="none" stroke="#3b7d57" stroke-width="2.5"/><text x="250" y="140" font-size="12" fill="#3b7d57">isotermo</text>
           <path d="M120 90 Q160 150 300 178" fill="none" stroke="#a33f6e" stroke-width="2.5"/><text x="226" y="182" font-size="12" fill="#a33f6e">adiabático (más inclinado)</text>
         </svg>
-        <span>Desde un mismo punto, la adiabática cae más rápido que la isoterma porque γ &gt; 1.</span>
+        <span>Desde un mismo punto, la adiabática cae más rápido que la isoterma porque <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma&gt;1</annotation></semantics></math></span>.</span>
         <span><b>En otros diagramas</b> (boletín 10d): en V-T la isóbara es una recta por el origen y la isoterma una vertical; en p-T la isócora es una recta por el origen y la isoterma una vertical.</span>
       </div>
     </div>
+    <div class="card wide"><h3>Método para un ciclo</h3>
+      <ol class="steps">
+        <li>Saca <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> de cada estado (con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">pV=nRT</annotation></semantics></math></span> y la relación de cada proceso).</li>
+        <li>Haz una tabla con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\Delta U</annotation></semantics></math></span> de cada tramo.</li>
+        <li>Comprueba que la suma de los <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\Delta U</annotation></semantics></math></span> es cero.</li>
+        <li>Mira el sentido: horario es motor, antihorario es frigorífico.</li>
+        <li>Motor: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>W</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mi>o</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>a</mi><mi>b</mi><mi>s</mi><mi>o</mi><mi>r</mi><mi>b</mi><mi>i</mi><mi>d</mi><mi>o</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\eta=\dfrac{W_{neto}}{Q_{absorbido}}</annotation></semantics></math></span>, sumando solo los <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> positivos. Frigorífico: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>Q</mi><mrow><mi>a</mi><mi>b</mi><mi>s</mi><mi>o</mi><mi>r</mi><mi>b</mi><mi>i</mi><mi>d</mi><mi>o</mi></mrow></msub><mrow><mi mathvariant="normal">∣</mi><msub><mi>W</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mi>o</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\varepsilon=\dfrac{Q_{absorbido}}{|W_{neto}|}</annotation></semantics></math></span>.</li>
+      </ol></div>
   </div></details>
 
-  <details class="acc"><summary><span class="num">5</span>Segundo principio: motores y frigoríficos</summary><div class="in">
-    <p>Los procesos naturales tienen una dirección: el calor va de caliente a frío, y no todo el calor se puede convertir en trabajo.</p>
-    <div class="grid">
-      <div class="card"><h3>Motor térmico</h3><div class="f">W = Q<sub>c</sub> − |Q<sub>f</sub>|</div><div class="f">η = W/Q<sub>c</sub> = 1 − |Q<sub>f</sub>|/Q<sub>c</sub></div><p>Siempre η &lt; 1.</p></div>
-      <div class="card"><h3>Frigorífico</h3><div class="f">|Q<sub>c</sub>| = Q<sub>f</sub> + W</div><div class="f">ε = Q<sub>f</sub>/W</div><p>ε puede ser mayor que 1.</p></div>
-      <div class="card"><h3>Carnot (el máximo posible)</h3><div class="f">η<sub>C</sub> = 1 − T<sub>f</sub>/T<sub>c</sub></div><div class="f">ε<sub>C</sub> = T<sub>f</sub>/(T<sub>c</sub> − T<sub>f</sub>)</div><div class="f">|Q<sub>f</sub>|/Q<sub>c</sub> = T<sub>f</sub>/T<sub>c</sub></div><p>Temperaturas en K.</p></div>
+  <details class="acc"><summary><span class="num">6</span>Segundo principio: motores, frigoríficos y Carnot</summary><div class="in">
+    <p>Los procesos naturales tienen una dirección: el calor va solo de caliente a frío, y no todo el calor se puede convertir en trabajo.</p>
+    <div class="fx">
+      <h4>Motor térmico</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mi>Q</mi><mi>c</mi></msub><mo>−</mo><mi mathvariant="normal">∣</mi><msub><mi>Q</mi><mi>f</mi></msub><mi mathvariant="normal">∣</mi><mspace width="2em"/><mspace width="2em"/><mi>η</mi><mo>=</mo><mfrac><mi>W</mi><msub><mi>Q</mi><mi>c</mi></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>Q</mi><mi>f</mi></msub><mi mathvariant="normal">∣</mi></mrow><msub><mi>Q</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex"> W=Q_c-|Q_f|\qquad\qquad \eta=\frac{W}{Q_c}=1-\frac{|Q_f|}{Q_c} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Letras</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">Q_c</annotation></semantics></math></span>: calor que absorbe del foco caliente. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">Q_f</annotation></semantics></math></span>: calor que cede al foco frío. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span>: rendimiento.</dd>
+        <dt>Qué significa</dt><dd>De todo el calor que entra, solo una parte se convierte en trabajo; el resto va al foco frío. Siempre <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta&lt;1</annotation></semantics></math></span>.</dd>
+        <dt>Cuándo usarla</dt><dd>Boletín 12, 13, 19; examen P5.</dd>
+      </dl>
     </div>
-    <div class="card wide"><h3>Ciclo de Carnot y teorema de Carnot</h3>
-      <p>Un proceso es <b>reversible</b> si sistema y entorno pueden volver al estado inicial; los reales son irreversibles (rozamiento, saltos de temperatura). El ciclo de Carnot es el ciclo reversible entre dos focos:</p>
+    <div class="fx">
+      <h4>Frigorífico</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>Q</mi><mi>c</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><msub><mi>Q</mi><mi>f</mi></msub><mo>+</mo><mi>W</mi><mspace width="2em"/><mspace width="2em"/><mi>ε</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mi>f</mi></msub><mi>W</mi></mfrac></mrow><annotation encoding="application/x-tex"> |Q_c|=Q_f+W\qquad\qquad \varepsilon=\frac{Q_f}{W} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>Gasta trabajo para sacar calor del foco frío y echarlo al caliente. La eficiencia <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span> puede ser mayor que 1.</dd>
+        <dt>Cuándo usarla</dt><dd>Boletín 12, 17, 19; examen P5.</dd>
+      </dl>
+    </div>
+    <div class="fx">
+      <h4>Máquinas de Carnot (el máximo posible)</h4>
+      <div class="eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>η</mi><mi>C</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mi>f</mi></msub><msub><mi>T</mi><mi>c</mi></msub></mfrac><mspace width="2em"/><mspace width="2em"/><msub><mi>ε</mi><mi>C</mi></msub><mo>=</mo><mfrac><msub><mi>T</mi><mi>f</mi></msub><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></mrow></mfrac><mspace width="2em"/><mspace width="2em"/><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>Q</mi><mi>f</mi></msub><mi mathvariant="normal">∣</mi></mrow><msub><mi>Q</mi><mi>c</mi></msub></mfrac><mo>=</mo><mfrac><msub><mi>T</mi><mi>f</mi></msub><msub><mi>T</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex"> \eta_C=1-\frac{T_f}{T_c}\qquad\qquad \varepsilon_C=\frac{T_f}{T_c-T_f}\qquad\qquad \frac{|Q_f|}{Q_c}=\frac{T_f}{T_c} </annotation></semantics></math></span></div>
+      <dl>
+        <dt>Qué significa</dt><dd>Es el rendimiento de una máquina reversible entre dos focos. Ninguna máquina real puede superarlo (teorema de Carnot).</dd>
+        <dt>Para qué sirve</dt><dd>Para calcular máquinas reversibles y para responder “¿es posible?”: si una máquina pide <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><msub><mi>η</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">\eta&gt;\eta_C</annotation></semantics></math></span> o <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><msub><mi>ε</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">\varepsilon&gt;\varepsilon_C</annotation></semantics></math></span>, viola el segundo principio.</dd>
+        <dt>Ojo</dt><dd>Temperaturas en kelvin. Con °C sale un resultado absurdo.</dd>
+      </dl>
+    </div>
+    <div class="card wide"><h3>Ciclo de Carnot</h3>
+      <p>Un proceso es <b>reversible</b> si sistema y entorno pueden volver a su estado inicial; los reales son irreversibles (rozamiento, saltos de temperatura). El ciclo de Carnot es el ciclo reversible entre dos focos:</p>
       <ol class="steps">
-        <li>Expansión isoterma a T<sub>c</sub>: absorbe Q<sub>c</sub> = nRT<sub>c</sub> ln(V₂/V₁).</li>
-        <li>Expansión adiabática: se enfría de T<sub>c</sub> a T<sub>f</sub>.</li>
-        <li>Compresión isoterma a T<sub>f</sub>: cede |Q<sub>f</sub>| = nRT<sub>f</sub> ln(V₃/V₄).</li>
-        <li>Compresión adiabática: vuelve a T<sub>c</sub>.</li>
+        <li>Expansión isoterma a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">T_c</annotation></semantics></math></span>: absorbe <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>c</mi></msub><mo>=</mo><mi>n</mi><mi>R</mi><msub><mi>T</mi><mi>c</mi></msub><mi>ln</mi><mo>⁡</mo><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">Q_c=nRT_c\ln\frac{V_2}{V_1}</annotation></semantics></math></span>.</li>
+        <li>Expansión adiabática: se enfría de <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">T_c</annotation></semantics></math></span> a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">T_f</annotation></semantics></math></span>.</li>
+        <li>Compresión isoterma a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">T_f</annotation></semantics></math></span>: cede <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>Q</mi><mi>f</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi>n</mi><mi>R</mi><msub><mi>T</mi><mi>f</mi></msub><mi>ln</mi><mo>⁡</mo><mfrac><msub><mi>V</mi><mn>3</mn></msub><msub><mi>V</mi><mn>4</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">|Q_f|=nRT_f\ln\frac{V_3}{V_4}</annotation></semantics></math></span>.</li>
+        <li>Compresión adiabática: vuelve a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">T_c</annotation></semantics></math></span>.</li>
       </ol>
-      <p>Las adiabáticas obligan a V₂/V₁ = V₃/V₄, así que |Q<sub>f</sub>|/Q<sub>c</sub> = T<sub>f</sub>/T<sub>c</sub> y η = 1 − T<sub>f</sub>/T<sub>c</sub>. <b>Teorema de Carnot:</b> ninguna máquina entre dos focos supera ese rendimiento, y todas las reversibles lo igualan.</p>
+      <p>Las adiabáticas obligan a que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>V</mi><mn>3</mn></msub><msub><mi>V</mi><mn>4</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{V_2}{V_1}=\frac{V_3}{V_4}</annotation></semantics></math></span>, así que <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>Q</mi><mi>f</mi></msub><mi mathvariant="normal">∣</mi></mrow><msub><mi>Q</mi><mi>c</mi></msub></mfrac><mo>=</mo><mfrac><msub><mi>T</mi><mi>f</mi></msub><msub><mi>T</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{|Q_f|}{Q_c}=\frac{T_f}{T_c}</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mi>f</mi></msub><msub><mi>T</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\eta=1-\frac{T_f}{T_c}</annotation></semantics></math></span>.</p>
     </div>
-    <div class="card wide"><h3>Enunciados (pregunta de teoría segura)</h3>
+    <div class="card wide"><h3>Enunciados del segundo principio (teoría que cae)</h3>
       <ul>
-        <li><b>Kelvin-Planck:</b> es imposible una máquina cíclica que convierta íntegramente en trabajo el calor de un solo foco (η = 1 imposible).</li>
-        <li><b>Clausius:</b> es imposible un proceso cíclico cuyo único efecto sea pasar calor de un foco frío a uno caliente (frigorífico sin trabajo imposible).</li>
-        <li><b>Para “¿es posible?”:</b> compara con Carnot. Si una máquina pide η &gt; η<sub>C</sub> o ε &gt; ε<sub>C</sub>, viola el segundo principio.</li>
+        <li><b>Kelvin-Planck:</b> es imposible una máquina cíclica que convierta íntegramente en trabajo el calor de un solo foco. Un motor con <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\eta=1</annotation></semantics></math></span> es imposible.</li>
+        <li><b>Clausius:</b> es imposible un proceso cíclico cuyo único efecto sea pasar calor de un foco frío a uno caliente. Un frigorífico sin trabajo es imposible.</li>
       </ul></div>
     <div class="machines" id="machines"></div>
   </div></details>
@@ -485,7 +762,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p>El aro equivale a una masa m en su centro O. Con O como origen:</p>
-        <div class="f">r<sub>cm</sub> = (m·0 + m·r₁ + m·r₂) / 3m = (r₁ + r₂) / 3</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>m</mi><mo>⋅</mo><mover accent="true"><mn>0</mn><mo>⃗</mo></mover><mo>+</mo><mi>m</mi><mtext> </mtext><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>1</mn></msub><mo>+</mo><mi>m</mi><mtext> </mtext><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>2</mn></msub></mrow><mrow><mi>m</mi><mo>+</mo><mi>m</mi><mo>+</mo><mi>m</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>1</mn></msub><mo>+</mo><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mn>2</mn></msub></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\vec r_{cm}=\frac{m\cdot\vec 0+m\,\vec r_1+m\,\vec r_2}{m+m+m}=\frac{\vec r_1+\vec r_2}{3}</annotation></semantics></math></span></div>
         <p>El CM queda dentro del aro, desplazado desde el centro hacia el lado de las anillas (un tercio de su suma vectorial). No puede estar sobre el aro (C) ni al otro lado (D).</p>
         <div class="ans">Respuesta: <b>B</b></div>
       </div>
@@ -500,7 +777,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <ul><li>Barra en X → masa M en (L/2, 0)</li><li>Barra en Y → masa M en (0, L/2)</li></ul>
-        <div class="f">x<sub>cm</sub> = (M·L/2 + M·0) / 2M = L/4 · y<sub>cm</sub> = L/4</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mo>⋅</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mo>+</mo><mi>M</mi><mo>⋅</mo><mn>0</mn></mrow><mrow><mi>M</mi><mo>+</mo><mi>M</mi></mrow></mfrac><mo>=</mo><mfrac><mi>L</mi><mn>4</mn></mfrac><mspace width="2em"/><msub><mi>y</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mi>L</mi><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">x_{cm}=\frac{M\cdot\frac{L}{2}+M\cdot 0}{M+M}=\frac{L}{4}\qquad y_{cm}=\frac{L}{4}</annotation></semantics></math></span></div>
         <p>El CM puede caer fuera del material del cuerpo, como aquí.</p>
         <div class="ans">Respuesta: <b>d) (L/4, L/4)</b></div>
       </div>
@@ -551,7 +828,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <ul><li>Peso W = 40 N en el centro de la escalera</li><li>A (pared lisa): solo N<sub>A</sub> horizontal, apartando de la pared</li><li>B (suelo): N<sub>B</sub> vertical y rozamiento F<sub>R</sub> horizontal hacia la pared</li></ul>
-        <div class="f">ΣF<sub>y</sub> = 0 → N<sub>B</sub> = 40 N · ΣF<sub>x</sub> = 0 → F<sub>R</sub> = N<sub>A</sub></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn><mo>⇒</mo><msub><mi>N</mi><mi>B</mi></msub><mo>=</mo><mn>40</mn><mtext> N</mtext><mspace width="2em"/><mo>∑</mo><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mn>0</mn><mo>⇒</mo><msub><mi>F</mi><mi>R</mi></msub><mo>=</mo><msub><mi>N</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">\sum F_y=0\Rightarrow N_B=40\ \text{N}\qquad \sum F_x=0\Rightarrow F_R=N_A</annotation></semantics></math></span></div>
       </div>
     </div>
     <div class="part">
@@ -559,7 +836,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p>Momentos respecto a B (se anulan N<sub>B</sub> y F<sub>R</sub>). Brazo de N<sub>A</sub> = altura de A = L sen60°; brazo del peso = distancia horizontal al centro = (L/2) cos60°.</p>
-        <div class="f">N<sub>A</sub>·L sen60° = W·(L/2)·cos60° → N<sub>A</sub> = W / (2 tan60°)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>A</mi></msub><mtext> </mtext><mi>L</mi><mi>sin</mi><mo>⁡</mo><msup><mn>60</mn><mo>∘</mo></msup><mo>=</mo><mi>W</mi><mtext> </mtext><mfrac><mi>L</mi><mn>2</mn></mfrac><mi>cos</mi><mo>⁡</mo><msup><mn>60</mn><mo>∘</mo></msup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msub><mi>N</mi><mi>A</mi></msub><mo>=</mo><mfrac><mi>W</mi><mrow><mn>2</mn><mi>tan</mi><mo>⁡</mo><msup><mn>60</mn><mo>∘</mo></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">N_A\,L\sin60^\circ=W\,\frac{L}{2}\cos60^\circ\ \Rightarrow\ N_A=\frac{W}{2\tan60^\circ}</annotation></semantics></math></span></div>
         <p>La longitud L se cancela.</p>
         <div class="ans">N<sub>A</sub> = <b>11,55 N</b> · N<sub>B</sub> = <b>40 N</b> · F<sub>R,B</sub> = <b>11,55 N</b></div>
       </div>
@@ -595,7 +872,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p><span class="k">Vía energía (la rápida)</span><br>La masa baja sin girar; el cilindro gira sin trasladarse; v = ωR.</p>
-        <div class="f">mgh = ½mv² + ½(½MR²)(v/R)² = ½(m + M/2)v²</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mi>g</mi><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>R</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mi>m</mi><mo>+</mo><mfrac><mi>M</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">mgh=\frac12mv^2+\frac12\left(\frac12MR^2\right)\frac{v^2}{R^2}=\frac12\left(m+\frac{M}{2}\right)v^2</annotation></semantics></math></span></div>
         <p><span class="k">Comprobación dinámica</span><br>mg − T = ma · TR = ½MR²(a/R) → T = Ma/2 → a = mg/(m + M/2); v² = 2ah.</p>
         <div class="ans">v = <b>√( 2gh / (1 + M/2m) )</b></div>
       </div>
@@ -635,7 +912,7 @@ sub,sup{line-height:0}
       <div class="part-q"><b>b)</b><span>Velocidad del centro de masas tras bajar una altura h.</span></div>
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">Mgh = ½Mv² + ½(½MR²)(v/R)² = ¾Mv²</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>g</mi><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>R</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mi>M</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Mgh=\frac12Mv^2+\frac12\left(\frac12MR^2\right)\frac{v^2}{R^2}=\frac34Mv^2</annotation></semantics></math></span></div>
         <p>Comprueba: v² = 2ah = 2·(2g/3)·h. Coincide.</p>
         <div class="ans">v<sub>cm</sub> = <b>√(4gh/3)</b></div>
       </div>
@@ -667,7 +944,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p>Escribe I = cMR²:</p>
-        <div class="f">Mgh = ½Mv² + ½(cMR²)(v/R)² → v = √(2gh/(1+c))</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>g</mi><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mi>c</mi><mi>M</mi><msup><mi>R</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>R</mi><mn>2</mn></msup></mfrac><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>g</mi><mi>h</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">Mgh=\frac12Mv^2+\frac12\left(cMR^2\right)\frac{v^2}{R^2}\ \Rightarrow\ v=\sqrt{\frac{2gh}{1+c}}</annotation></semantics></math></span></div>
         <div class="ans">Esfera (c = 2/5): v = <b>√(10gh/7)</b></div>
       </div>
     </div>
@@ -694,7 +971,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p>ω = v/R = 2/0,5 = 4 rad/s · I<sub>cm</sub> = ½·4·0,5² = 0,5 kg·m².</p>
-        <div class="f">E<sub>c</sub> = ½·4·2² + ½·0,5·4² = 8 + 4</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>4</mn><mo>⋅</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>0,5</mn><mo>⋅</mo><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>8</mn><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">E_c=\frac12\cdot4\cdot2^2+\frac12\cdot0{,}5\cdot4^2=8+4</annotation></semantics></math></span></div>
         <div class="ans">E<sub>c</sub> = <b>12 J</b></div>
       </div>
     </div>
@@ -704,8 +981,8 @@ sub,sup{line-height:0}
       <div class="sol" hidden>
         <p><span class="k">Ejes</span><br>Con X a la izquierda e Y abajo, el eje Z sale del papel. El disco avanza a la izquierda → gira antihorario → <b>ω = 4k</b>, <b>α = a/R = 2k</b>.</p>
         <p><span class="k">Posición de A</span><br>A está a la derecha del CM → r<sub>A</sub> = −0,5 i.</p>
-        <div class="f">v<sub>A</sub> = 2i + 4k × (−0,5i) = 2i − 2j</div>
-        <div class="f">a<sub>A</sub> = i + 2k × (−0,5i) − 4²(−0,5i) = i − j + 8i</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mi>A</mi></msub><mo>=</mo><mn>2</mn><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>+</mo><mn>4</mn><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0,5</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>−</mo><mn>2</mn><mover accent="true"><mi>j</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec v_A=2\vec i+4\vec k\times(-0{,}5\,\vec i)=2\vec i-2\vec j</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mi>A</mi></msub><mo>=</mo><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>+</mo><mn>2</mn><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0,5</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>−</mo><msup><mn>4</mn><mn>2</mn></msup><mo stretchy="false">(</mo><mo>−</mo><mn>0,5</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>−</mo><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo>+</mo><mn>8</mn><mover accent="true"><mi>i</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec a_A=\vec i+2\vec k\times(-0{,}5\,\vec i)-4^2(-0{,}5\,\vec i)=\vec i-\vec j+8\vec i</annotation></semantics></math></span></div>
         <div class="warn"><b>Ojo:</b> el término −ω²r (centrípeta, 8 m/s² hacia el centro) es el que más pesa. Es el que más se olvida.</div>
         <div class="ans">v<sub>A</sub> = <b>2i − 2j m/s</b> · a<sub>A</sub> = <b>9i − j m/s²</b></div>
       </div>
@@ -773,7 +1050,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p>Masa total 2,5M = 10 kg. Distancia a A a lo largo de la barra: (M·0,5 + 1,5M·1)/2,5M = 0,8 m.</p>
-        <div class="f">r<sub>cm</sub> = 0,8(sen30° i + cos30° j)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>0,8</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>sin</mi><mo>⁡</mo><msup><mn>30</mn><mo>∘</mo></msup><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>+</mo><mi>cos</mi><mo>⁡</mo><msup><mn>30</mn><mo>∘</mo></msup><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec r_{cm}=0{,}8\,(\sin30^\circ\,\vec i+\cos30^\circ\,\vec j)</annotation></semantics></math></span></div>
         <div class="ans">r<sub>cm</sub> = <b>0,4 i + 0,693 j m</b></div>
       </div>
     </div>
@@ -781,7 +1058,7 @@ sub,sup{line-height:0}
       <div class="part-q"><b>b)</b><span>Momento de inercia respecto a A.</span></div>
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">I<sub>A</sub> = ML²/3 + (3M/2)L² = 11ML²/6</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>A</mi></msub><mo>=</mo><mfrac><mrow><mi>M</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mn>3</mn></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mi>M</mi></mrow><mn>2</mn></mfrac><msup><mi>L</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>11</mn><mi>M</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">I_A=\frac{ML^2}{3}+\frac{3M}{2}L^2=\frac{11ML^2}{6}</annotation></semantics></math></span></div>
         <div class="ans">I<sub>A</sub> = <b>11ML²/6 = 7,33 kg·m²</b></div>
       </div>
     </div>
@@ -797,8 +1074,8 @@ sub,sup{line-height:0}
       <div class="part-q"><b>d)</b><span>Velocidad y aceleración del CM.</span></div>
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">v<sub>cm</sub> = ω × r = −3k × (0,4i + 0,693j)</div>
-        <div class="f">a<sub>cm</sub> = α × r − ω²r = (3,70i − 2,14j) − 9(0,4i + 0,693j)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mover accent="true"><mi>ω</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>=</mo><mo>−</mo><mn>3</mn><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo>×</mo><mo stretchy="false">(</mo><mn>0,4</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>+</mo><mn>0,693</mn><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec v_{cm}=\vec\omega\times\vec r=-3\vec k\times(0{,}4\,\vec i+0{,}693\,\vec j)</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mover accent="true"><mi>α</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mn>3,70</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>−</mo><mn>2,14</mn><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>−</mo><mn>9</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>0,4</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>+</mo><mn>0,693</mn><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec a_{cm}=\vec\alpha\times\vec r-\omega^2\vec r=(3{,}70\,\vec i-2{,}14\,\vec j)-9\,(0{,}4\,\vec i+0{,}693\,\vec j)</annotation></semantics></math></span></div>
         <div class="ans">v<sub>cm</sub> = <b>2,08 i − 1,2 j m/s</b> · a<sub>cm</sub> = <b>0,11 i − 8,38 j m/s²</b></div>
       </div>
     </div>
@@ -806,7 +1083,7 @@ sub,sup{line-height:0}
       <div class="part-q"><b>e)</b><span>Fuerza en la articulación.</span></div>
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">R + (−98 j) = 10·(0,11i − 8,38j)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>R</mi><mo>⃗</mo></mover><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>98</mn><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mn>10</mn><mo>⋅</mo><mo stretchy="false">(</mo><mn>0,11</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>−</mo><mn>8,38</mn><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec R+(-98\,\vec j)=10\cdot(0{,}11\,\vec i-8{,}38\,\vec j)</annotation></semantics></math></span></div>
         <div class="ans">R = <b>1,1 i + 14,2 j N</b></div>
       </div>
     </div>
@@ -815,7 +1092,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p>Barra horizontal: el CM baja de y = 0,693 m a 0.</p>
-        <div class="f">½·7,33·3² + 10·9,8·0,693 = ½·7,33·ω<sub>f</sub>²</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>7,33</mn><mo>⋅</mo><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><mn>10</mn><mo>⋅</mo><mn>9,8</mn><mo>⋅</mo><mn>0,693</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>7,33</mn><mo>⋅</mo><msubsup><mi>ω</mi><mi>f</mi><mrow><mtext> </mtext><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">\frac12\cdot7{,}33\cdot3^2+10\cdot9{,}8\cdot0{,}693=\frac12\cdot7{,}33\cdot\omega_f^{\,2}</annotation></semantics></math></span></div>
         <div class="ans">ω<sub>f</sub> = <b>−5,25 rad/s</b> (sigue siendo horaria)</div>
       </div>
     </div>
@@ -830,7 +1107,7 @@ sub,sup{line-height:0}
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
         <p>Momentos en O. El peso de OB pasa por O: no da momento. Peso de OA a 0,25 m. La cuerda actúa en A (a 0,5 m) a 30° de la vertical → brazo 0,5·cos30°.</p>
-        <div class="f">T·0,5·cos30° = 6·9,8·0,25 = 14,7</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>⋅</mo><mn>0,5</mn><mi>cos</mi><mo>⁡</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>6</mn><mo>⋅</mo><mn>9,8</mn><mo>⋅</mo><mn>0,25</mn><mo>=</mo><mn>14,7</mn></mrow><annotation encoding="application/x-tex">T\cdot0{,}5\cos30^\circ=6\cdot9{,}8\cdot0{,}25=14{,}7</annotation></semantics></math></span></div>
         <div class="ans">T = <b>33,95 N</b></div>
       </div>
     </div>
@@ -838,7 +1115,7 @@ sub,sup{line-height:0}
       <div class="part-q"><b>b)</b><span>Se corta la cuerda: aceleración angular.</span></div>
       <button class="reveal" aria-expanded="false">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">I<sub>O</sub> = 10·0,8²/3 + 6·0,5²/3 = 2,133 + 0,5 = 2,633 kg·m²</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>O</mi></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo>⋅</mo><msup><mn>0,8</mn><mn>2</mn></msup></mrow><mn>3</mn></mfrac><mo>+</mo><mfrac><mrow><mn>6</mn><mo>⋅</mo><msup><mn>0,5</mn><mn>2</mn></msup></mrow><mn>3</mn></mfrac><mo>=</mo><mn>2,133</mn><mo>+</mo><mn>0,5</mn><mo>=</mo><mn>2,633</mn><mtext> </mtext><msup><mtext>kg⋅m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I_O=\frac{10\cdot0{,}8^2}{3}+\frac{6\cdot0{,}5^2}{3}=2{,}133+0{,}5=2{,}633\ \text{kg·m}^2</annotation></semantics></math></span></div>
         <div class="ans">α = 14,7/2,633 = <b>5,58 rad/s²</b> (antihorario: A cae)</div>
       </div>
     </div>
@@ -848,8 +1125,8 @@ sub,sup{line-height:0}
       <div class="sol" hidden>
         <p><span class="k">CM inicial</span><br>r<sub>cm</sub> = (10·(0; 0,4) + 6·(−0,25; 0))/16 = (−0,094; 0,25) m.</p>
         <p><span class="k">CM final</span><br>Tras girar 90° antihorario (OA hacia abajo): (−0,25; −0,094) m. Baja 0,344 m.</p>
-        <div class="f">16·9,8·0,344 = ½·2,633·ω² → ω ≈ 6,4 rad/s</div>
-        <div class="f">v<sub>cm</sub> = ωk × (−0,25i − 0,094j)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>16</mn><mo>⋅</mo><mn>9,8</mn><mo>⋅</mo><mn>0,344</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>2,633</mn><mo>⋅</mo><msup><mi>ω</mi><mn>2</mn></msup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>ω</mi><mo>≈</mo><mn>6,4</mn><mtext> rad/s</mtext></mrow><annotation encoding="application/x-tex">16\cdot9{,}8\cdot0{,}344=\frac12\cdot2{,}633\cdot\omega^2\ \Rightarrow\ \omega\approx6{,}4\ \text{rad/s}</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mi>ω</mi><mtext> </mtext><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0,25</mn><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>−</mo><mn>0,094</mn><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec v_{cm}=\omega\,\vec k\times(-0{,}25\,\vec i-0{,}094\,\vec j)</annotation></semantics></math></span></div>
         <div class="ans">v<sub>cm</sub> ≈ <b>0,60 i − 1,60 j m/s</b></div>
         <div class="warn"><b>Nota:</b> la hoja oficial da 0,573 i − 1,53 j (misma dirección, ω ≈ 6,1 rad/s). Esa ω sale si el CM bajara solo 0,31 m; con el CM bien calculado baja 0,344 m y sale ω ≈ 6,4 rad/s. En el examen lo que puntúa es el planteamiento: CM inicial y final, energía e ω × r.</div>
       </div>
@@ -879,7 +1156,7 @@ sub,sup{line-height:0}
       <div class="sol" hidden>
         <p>Si queda hielo y agua juntos, la temperatura final es <b>0 °C</b>.</p>
         <ul><li>Cede el agua (20 → 0 °C): 500·1·20 = 10 000 cal</li><li>Absorbe el hielo: calentar todo de −4 a 0 (m·0,5·4 = 2m) + fundir la mitad ((m/2)·80 = 40m)</li></ul>
-        <div class="f">2m + 40m = 10 000  →  m = 10 000/42</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mi>m</mi><mo>+</mo><mn>40</mn><mi>m</mi><mo>=</mo><mn>10</mn><mtext> </mtext><mn>000</mn><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>m</mi><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> </mtext><mn>000</mn></mrow><mn>42</mn></mfrac></mrow><annotation encoding="application/x-tex">2m+40m=10\,000\ \Rightarrow\ m=\frac{10\,000}{42}</annotation></semantics></math></span></div>
         <div class="ans">m = <b>238 g</b> → opción <b>b</b></div>
       </div></div>
   </section>
@@ -891,8 +1168,8 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>Sin cambios de fase. 4 L de agua = 4 kg.</p>
-        <div class="f">1·0,386·(100 − T) = 4·4,18·(T − 0)</div>
-        <div class="f">38,6 = 17,106·T</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>0,386</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>100</mn><mo>−</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>4,18</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1\cdot0{,}386\,(100-T)=4\cdot4{,}18\,(T-0)</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>38,6</mn><mo>=</mo><mn>17,106</mn><mtext> </mtext><mi>T</mi><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>T</mi><mo>=</mo><mfrac><mn>38,6</mn><mn>17,106</mn></mfrac></mrow><annotation encoding="application/x-tex">38{,}6=17{,}106\,T\ \Rightarrow\ T=\frac{38{,}6}{17{,}106}</annotation></semantics></math></span></div>
         <div class="ans">T<sub>f</sub> = <b>2,26 °C</b></div>
       </div></div>
   </section>
@@ -920,14 +1197,14 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>A p constante el calor usa c'<sub>p</sub> = c'<sub>v</sub> + R (Mayer). Como c'<sub>v</sub> está en calorías, R también: R = 8,314/4,18 = 1,987 cal/(mol·K) → c'<sub>p</sub> = 6,987 cal/(mol·K).</p>
-        <div class="f">ΔT = Q/(n c'<sub>p</sub>) = 200/(10·6,987) = 2,86 K</div>
-        <div class="f">ΔU = n c'<sub>v</sub> ΔT = 10·5·2,86 = 143,1 cal</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mfrac><mi>Q</mi><mrow><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mrow></mfrac><mo>=</mo><mfrac><mn>200</mn><mrow><mn>10</mn><mo>⋅</mo><mn>6,987</mn></mrow></mfrac><mo>=</mo><mn>2,86</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">\Delta T=\frac{Q}{n\,c&#x27;_p}=\frac{200}{10\cdot6{,}987}=2{,}86\ \text{K}</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mn>10</mn><mo>⋅</mo><mn>5</mn><mo>⋅</mo><mn>2,86</mn><mo>=</mo><mn>143,1</mn><mtext> cal</mtext></mrow><annotation encoding="application/x-tex">\Delta U=n\,c&#x27;_v\,\Delta T=10\cdot5\cdot2{,}86=143{,}1\ \text{cal}</annotation></semantics></math></span></div>
         <div class="ans">ΔU = <b>598 J</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>b)</b><span>Trabajo.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">W = Q − ΔU = 200 − 143,1 = 56,9 cal</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mi>Q</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mn>200</mn><mo>−</mo><mn>143,1</mn><mo>=</mo><mn>56,9</mn><mtext> cal</mtext></mrow><annotation encoding="application/x-tex">W=Q-\Delta U=200-143{,}1=56{,}9\ \text{cal}</annotation></semantics></math></span></div>
         <div class="ans">W = <b>238 J</b></div>
       </div></div>
   </section>
@@ -952,7 +1229,7 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>V/T = cte → T₂ = 2T₁, ΔT = T₁.</p>
-        <div class="f">W = nRΔT = nRT₁   Q = n c'<sub>p</sub> ΔT = (5/2) nRT₁</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mi>n</mi><mi>R</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mi>n</mi><mi>R</mi><msub><mi>T</mi><mn>1</mn></msub><mspace width="2em"/><mi>Q</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mtext> </mtext><mi>n</mi><mi>R</mi><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W=nR\,\Delta T=nRT_1\qquad Q=n\,c&#x27;_p\,\Delta T=\frac52\,nRT_1</annotation></semantics></math></span></div>
         <div class="ans">W = <b>nRT₁ = 2462 J</b> · Q = <b>(5/2)nRT₁ = 6155 J</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>b)</b><span>A temperatura constante.</span></div>
@@ -965,7 +1242,7 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>γ = 5/3. TV<sup>γ−1</sup> = cte → T₂ = T₁·(1/2)<sup>2/3</sup> = 0,63 T₁.</p>
-        <div class="f">W = −ΔU = n c'<sub>v</sub>(T₁ − T₂) = 1,5·0,37 nRT₁</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>0,37</mn><mtext> </mtext><mi>n</mi><mi>R</mi><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W=-\Delta U=n\,c&#x27;_v\,(T_1-T_2)=\frac32\cdot0{,}37\,nRT_1</annotation></semantics></math></span></div>
         <div class="ans">W = <b>0,555 nRT₁ = 1366 J</b> · Q = <b>0</b></div>
       </div></div>
   </section>
@@ -978,7 +1255,7 @@ sub,sup{line-height:0}
       <div class="sol" hidden>
         <p><span class="k">T₂</span><br>V ∝ p<sup>−1/2</sup> y T ∝ pV ∝ p<sup>1/2</sup> → T₂ = 473,15·√(1,013/10) = 150,6 K.</p>
         <p><span class="k">Trabajo (politrópico k = 2)</span></p>
-        <div class="f">W = (p₁V₁ − p₂V₂)/(k − 1) = nR(T₁ − T₂)/1 = 8,314·322,6</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mi>R</mi><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>8,314</mn><mo>⋅</mo><mn>322,6</mn></mrow><annotation encoding="application/x-tex">W=\frac{p_1V_1-p_2V_2}{k-1}=\frac{nR\,(T_1-T_2)}{2-1}=8{,}314\cdot322{,}6</annotation></semantics></math></span></div>
         <p><span class="k">Calor</span><br>c'<sub>v</sub> = R/(γ−1) = 3R → ΔU = 3·8,314·(150,6 − 473,15) = −8045 J.</p>
         <div class="ans">W = <b>2681 J</b> · Q = ΔU + W = <b>−5362 J</b></div>
       </div></div>
@@ -992,14 +1269,14 @@ sub,sup{line-height:0}
       <div class="sol" hidden>
         <p>Estado 1 (2 atm, V₁, T₁) → 2 (1 atm, V₂) por adiabática → 3 (1,22 atm, V₂, T₁) subiendo en vertical.</p>
         <p>1 y 3 tienen la misma T: 2·V₁ = 1,22·V₂ → V₂/V₁ = 2/1,22 = 1,639.</p>
-        <div class="f">p₁V₁<sup>γ</sup> = p₂V₂<sup>γ</sup> → 1,639<sup>γ</sup> = 2 → γ = ln 2/ln 1,639</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msubsup><mi>V</mi><mn>1</mn><mi>γ</mi></msubsup><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msubsup><mi>V</mi><mn>2</mn><mi>γ</mi></msubsup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msup><mn>1,639</mn><mi>γ</mi></msup><mo>=</mo><mn>2</mn><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>γ</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow><mrow><mi>ln</mi><mo>⁡</mo><mn>1,639</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">p_1V_1^{\gamma}=p_2V_2^{\gamma}\ \Rightarrow\ 1{,}639^{\gamma}=2\ \Rightarrow\ \gamma=\frac{\ln2}{\ln1{,}639}</annotation></semantics></math></span></div>
         <div class="ans">γ = <b>1,4</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>b)</b><span>Trabajo del gas si T₁ = 27 °C.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>T₂ = T₁·(p₂V₂)/(p₁V₁) = 300,15·1,639/2 = 246 K. La isócora no hace trabajo.</p>
-        <div class="f">W = nR(T₁ − T₂)/(γ − 1) = 8,314·54,1/0,4</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mi>R</mi><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>8,314</mn><mo>⋅</mo><mn>54,1</mn></mrow><mn>0,4</mn></mfrac></mrow><annotation encoding="application/x-tex">W=\frac{nR\,(T_1-T_2)}{\gamma-1}=\frac{8{,}314\cdot54{,}1}{0{,}4}</annotation></semantics></math></span></div>
         <div class="ans">W = <b>1124,5 J</b></div>
       </div></div>
   </section>
@@ -1026,7 +1303,7 @@ sub,sup{line-height:0}
     <div class="part"><div class="part-q"><b>c)</b><span>Rendimiento.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">η = W<sub>neto</sub>/Q<sub>abs</sub> = (4 − 3)/(1,5 + 10) = 1/11,5</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><msub><mi>W</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mi>o</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>a</mi><mi>b</mi><mi>s</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mn>3</mn></mrow><mrow><mn>1,5</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>11,5</mn></mfrac></mrow><annotation encoding="application/x-tex">\eta=\frac{W_{neto}}{Q_{abs}}=\frac{4-3}{1{,}5+10}=\frac{1}{11{,}5}</annotation></semantics></math></span></div>
         <div class="ans">η = <b>8,7 %</b></div>
       </div></div>
   </section>
@@ -1067,14 +1344,14 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>B está en (2V₀, 2p₀): en la isoterma p<sub>B</sub>·2V₀ = p₀·4V₀ ✓.</p>
-        <div class="f">p<sub>A</sub>V₀<sup>γ</sup> = 2p₀(2V₀)<sup>γ</sup> → p<sub>A</sub> = 2p₀·2<sup>1,7</sup></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mtext> </mtext><msubsup><mi>V</mi><mn>0</mn><mi>γ</mi></msubsup><mo>=</mo><mn>2</mn><msub><mi>p</mi><mn>0</mn></msub><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><msub><mi>V</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>γ</mi></msup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><mn>2</mn><msub><mi>p</mi><mn>0</mn></msub><mo>⋅</mo><msup><mn>2</mn><mn>1,7</mn></msup></mrow><annotation encoding="application/x-tex">p_A\,V_0^{\gamma}=2p_0\,(2V_0)^{\gamma}\ \Rightarrow\ p_A=2p_0\cdot2^{1{,}7}</annotation></semantics></math></span></div>
         <div class="ans">p<sub>A</sub> = <b>6,5 p₀</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>b)</b><span>Trabajo en CA.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">ΔU<sub>CA</sub> = (p<sub>A</sub>V<sub>A</sub> − p<sub>C</sub>V<sub>C</sub>)/(γ − 1) = (6,5 − 4)/0,7 = 3,57 p₀V₀</div>
-        <div class="f">W<sub>CA</sub> = Q − ΔU = −4 − 3,57</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mrow><mi>C</mi><mi>A</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>A</mi></msub><msub><mi>V</mi><mi>A</mi></msub><mo>−</mo><msub><mi>p</mi><mi>C</mi></msub><msub><mi>V</mi><mi>C</mi></msub></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6,5</mn><mo>−</mo><mn>4</mn></mrow><mn>0,7</mn></mfrac><mtext> </mtext><msub><mi>p</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mn>3,57</mn><mtext> </mtext><msub><mi>p</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\Delta U_{CA}=\frac{p_AV_A-p_CV_C}{\gamma-1}=\frac{6{,}5-4}{0{,}7}\,p_0V_0=3{,}57\,p_0V_0</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi>C</mi><mi>A</mi></mrow></msub><mo>=</mo><msub><mi>Q</mi><mrow><mi>C</mi><mi>A</mi></mrow></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mrow><mi>C</mi><mi>A</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>4</mn><mo>−</mo><mn>3,57</mn></mrow><annotation encoding="application/x-tex">W_{CA}=Q_{CA}-\Delta U_{CA}=-4-3{,}57</annotation></semantics></math></span></div>
         <div class="ans">W<sub>CA</sub> = <b>−7,57 p₀V₀</b> (el gas recibe 7,57 p₀V₀ de trabajo)</div>
       </div></div>
     <div class="part"><div class="part-q"><b>c)</b><span>Eficiencia del ciclo.</span></div>
@@ -1095,7 +1372,7 @@ sub,sup{line-height:0}
         <p><span class="k">Sentido</span><br>A→B→C→A va en sentido <b>antihorario</b> → W<sub>neto</sub> &lt; 0 → <b>frigorífico</b>.</p>
         <p><span class="k">Estados</span> (en unidades p₀V₀, c'<sub>v</sub> = 5R/2)<br>T<sub>min</sub> = T<sub>A</sub>. T<sub>B</sub> = 3T<sub>A</sub> a p₀ → V<sub>B</sub> = 3V₀. C en la isoterma con V = 2V₀ → p<sub>C</sub> = 1,5p₀.</p>
         <ul><li>AB isóbaro: W = 2, Q = (7/2)·2 = 7 (absorbe)</li><li>BC isotermo: W = Q = 3 ln(2/3) = −1,22</li><li>CA recta: W = −(1,5 + 1)/2·1 = −1,25; Q = 2,5·(1 − 3) − 1,25 = −6,25</li></ul>
-        <div class="f">W<sub>neto</sub> = 2 − 1,22 − 1,25 = −0,47</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi><mi>o</mi></mrow></msub><mo>=</mo><mn>2</mn><mo>−</mo><mn>1,22</mn><mo>−</mo><mn>1,25</mn><mo>=</mo><mo>−</mo><mn>0,47</mn></mrow><annotation encoding="application/x-tex">W_{neto}=2-1{,}22-1{,}25=-0{,}47</annotation></semantics></math></span></div>
         <div class="ans">Frigorífico con ε = 7/0,47 = <b>15</b></div>
       </div></div>
   </section>
@@ -1107,8 +1384,8 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>El lado derecho no recibe calor: se comprime adiabáticamente y reversiblemente hasta la misma presión.</p>
-        <div class="f">V<sub>D</sub> = V₀·(8/27)<sup>1/1,5</sup> = V₀·(8/27)<sup>2/3</sup></div>
-        <div class="f">T<sub>D</sub> = T₀·(p/p₀)(V/V₀) = (27/8)(4/9) T₀</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><msup><mrow><mo fence="true">(</mo><mfrac><mn>8</mn><mn>27</mn></mfrac><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>1,5</mn></mrow></msup><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><msup><mrow><mo fence="true">(</mo><mfrac><mn>8</mn><mn>27</mn></mfrac><mo fence="true">)</mo></mrow><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">V_D=V_0\left(\frac{8}{27}\right)^{1/1{,}5}=V_0\left(\frac{8}{27}\right)^{2/3}</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>D</mi></msub><mo>=</mo><msub><mi>T</mi><mn>0</mn></msub><mo>⋅</mo><mfrac><mi>p</mi><msub><mi>p</mi><mn>0</mn></msub></mfrac><mo>⋅</mo><mfrac><mi>V</mi><msub><mi>V</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mn>27</mn><mn>8</mn></mfrac><mo>⋅</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mtext> </mtext><msub><mi>T</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_D=T_0\cdot\frac{p}{p_0}\cdot\frac{V}{V_0}=\frac{27}{8}\cdot\frac{4}{9}\,T_0</annotation></semantics></math></span></div>
         <div class="ans">V<sub>D</sub> = <b>4V₀/9</b> · T<sub>D</sub> = <b>3T₀/2</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>c)</b><span>Temperatura final del lado izquierdo.</span></div>
@@ -1138,9 +1415,9 @@ sub,sup{line-height:0}
     <div class="part"><div class="part-q"><b>a)</b><span>Presión y temperatura finales.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">p<sub>f</sub> = p₀ + Mg/S = 10⁵ + 30·9,8/0,015 = 1,196·10⁵ Pa</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>f</mi></msub><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mi>S</mi></mfrac><mo>=</mo><msup><mn>10</mn><mn>5</mn></msup><mo>+</mo><mfrac><mrow><mn>30</mn><mo>⋅</mo><mn>9,8</mn></mrow><mn>0,015</mn></mfrac><mo>=</mo><mn>1,196</mn><mo>⋅</mo><msup><mn>10</mn><mn>5</mn></msup><mtext> Pa</mtext></mrow><annotation encoding="application/x-tex">p_f=p_0+\frac{Mg}{S}=10^5+\frac{30\cdot9{,}8}{0{,}015}=1{,}196\cdot10^5\ \text{Pa}</annotation></semantics></math></span></div>
         <p>T₀ = p₀V₂/(n₂R) = 10⁵·1,5·10⁻³/(0,06·8,314) = 300,7 K. Arena poco a poco → adiabática reversible de todo el gas:</p>
-        <div class="f">T<sub>f</sub> = T₀·(p<sub>f</sub>/p₀)<sup>(γ−1)/γ</sup> = 300,7·1,196<sup>0,4</sup></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>f</mi></msub><mo>=</mo><msub><mi>T</mi><mn>0</mn></msub><msup><mrow><mo fence="true">(</mo><mfrac><msub><mi>p</mi><mi>f</mi></msub><msub><mi>p</mi><mn>0</mn></msub></mfrac><mo fence="true">)</mo></mrow><mfrac><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><mi>γ</mi></mfrac></msup><mo>=</mo><mn>300,7</mn><mo>⋅</mo><msup><mn>1,196</mn><mn>0,4</mn></msup></mrow><annotation encoding="application/x-tex">T_f=T_0\left(\frac{p_f}{p_0}\right)^{\frac{\gamma-1}{\gamma}}=300{,}7\cdot1{,}196^{0{,}4}</annotation></semantics></math></span></div>
         <div class="ans">p<sub>f</sub> ≈ <b>1,2 bar</b> · T<sub>f</sub> ≈ <b>323 K</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>b)</b><span>Altura final de la tapa 1.</span></div>
@@ -1153,13 +1430,13 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>Total n = 0,06 + 0,18 = 0,24 mol (n₁ inicial = p₀V₁/RT₀).</p>
-        <div class="f">n₂ = p<sub>f</sub>V₂/(RT<sub>f</sub>) = 1,196·10⁵·1,5·10⁻³/(8,314·323)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>f</mi></msub><mtext> </mtext><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>R</mi><mtext> </mtext><msub><mi>T</mi><mi>f</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1,196</mn><mo>⋅</mo><msup><mn>10</mn><mn>5</mn></msup><mo>⋅</mo><mn>1,5</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><mrow><mn>8,314</mn><mo>⋅</mo><mn>323</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">n_2=\frac{p_f\,V_2}{R\,T_f}=\frac{1{,}196\cdot10^5\cdot1{,}5\cdot10^{-3}}{8{,}314\cdot323}</annotation></semantics></math></span></div>
         <div class="ans">n₂ = <b>0,067 mol</b> · n₁ = <b>0,173 mol</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>d)</b><span>Trabajo sobre el gas.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">W<sub>sobre</sub> = ΔU = n c'<sub>v</sub>ΔT = 0,24·1,5·8,314·22,3</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi>s</mi><mi>o</mi><mi>b</mi><mi>r</mi><mi>e</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>n</mi><mtext> </mtext><msubsup><mi>c</mi><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mn>0,24</mn><mo>⋅</mo><mn>1,5</mn><mo>⋅</mo><mn>8,314</mn><mo>⋅</mo><mn>22,3</mn></mrow><annotation encoding="application/x-tex">W_{sobre}=\Delta U=n\,c&#x27;_v\,\Delta T=0{,}24\cdot1{,}5\cdot8{,}314\cdot22{,}3</annotation></semantics></math></span></div>
         <div class="ans">W ≈ <b>68 J</b></div>
       </div></div>
   </section>
@@ -1189,14 +1466,14 @@ sub,sup{line-height:0}
     <div class="part"><div class="part-q"><b>a)</b><span>T si los rendimientos son iguales.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">1 − T/1000 = 1 − 280/T → T² = 280 000</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mi>T</mi><mn>1000</mn></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>280</mn><mi>T</mi></mfrac><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><mn>280</mn><mtext> </mtext><mn>000</mn></mrow><annotation encoding="application/x-tex">1-\frac{T}{1000}=1-\frac{280}{T}\ \Rightarrow\ T^2=280\,000</annotation></semantics></math></span></div>
         <div class="ans">T = 529 K = <b>256 °C</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>b)</b><span>T si los trabajos son iguales.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>W<sub>A</sub> = Q(1 − T/1000); B recibe Q·T/1000 → W<sub>B</sub> = Q(T − 280)/1000.</p>
-        <div class="f">1000 − T = T − 280 → T = 640 K</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1000</mn><mo>−</mo><mi>T</mi><mo>=</mo><mi>T</mi><mo>−</mo><mn>280</mn><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>T</mi><mo>=</mo><mn>640</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">1000-T=T-280\ \Rightarrow\ T=640\ \text{K}</annotation></semantics></math></span></div>
         <div class="ans">T = <b>367 °C</b> (la media de 1000 y 280 K)</div>
       </div></div>
   </section>
@@ -1294,8 +1571,8 @@ sub,sup{line-height:0}
       <div class="sol" hidden>
         <p><span class="k">CM</span> r<sub>cm</sub> = m(L, −L/2)/3m = (0,167; −0,083) m, masa total 6 kg.</p>
         <p><span class="k">a<sub>cm</sub></span> con ω = −4k, α = −20k:</p>
-        <div class="f">α × r = (−1,67; −3,33)   −ω²r = (−2,67; 1,33)   a<sub>cm</sub> = (−4,33; −2)</div>
-        <div class="f">R + F + P = 6·a<sub>cm</sub> → R = (−26; −12) − (−13; −7,5) − (0; −58,8)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>α</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1,67</mn><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>3,33</mn><mo stretchy="false">)</mo><mspace width="2em"/><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2,67</mn><mo separator="true">;</mo><mtext> </mtext><mn>1,33</mn><mo stretchy="false">)</mo><mspace width="2em"/><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>4,33</mn><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec\alpha\times\vec r=(-1{,}67;\,-3{,}33)\qquad -\omega^2\vec r=(-2{,}67;\,1{,}33)\qquad \vec a_{cm}=(-4{,}33;\,-2)</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>R</mi><mo>⃗</mo></mover><mo>+</mo><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mo>+</mo><mover accent="true"><mi>P</mi><mo>⃗</mo></mover><mo>=</mo><mn>6</mn><mtext> </mtext><msub><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mrow><mi>c</mi><mi>m</mi></mrow></msub><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mover accent="true"><mi>R</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>26</mn><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>12</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>13</mn><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>7,5</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">;</mo><mtext> </mtext><mo>−</mo><mn>58,8</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec R+\vec F+\vec P=6\,\vec a_{cm}\ \Rightarrow\ \vec R=(-26;\,-12)-(-13;\,-7{,}5)-(0;\,-58{,}8)</annotation></semantics></math></span></div>
         <div class="ans">R = <b>−13 i + 54,3 j N</b></div>
       </div></div>
   </section>
@@ -1316,7 +1593,7 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>Avanza hacia +x girando en sentido horario: v<sub>cm</sub> = ωR i, ω = −ω k. P está a la izquierda: r = −R i.</p>
-        <div class="f">v<sub>P</sub> = ωR i + (−ω k) × (−R i) = ωR i + ωR j</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mi>P</mi></msub><mo>=</mo><mi>ω</mi><mi>R</mi><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mi>ω</mi><mtext> </mtext><mover accent="true"><mi>k</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mi>R</mi><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mi>ω</mi><mi>R</mi><mtext> </mtext><mover accent="true"><mi>i</mi><mo>⃗</mo></mover><mo>+</mo><mi>ω</mi><mi>R</mi><mtext> </mtext><mover accent="true"><mi>j</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec v_P=\omega R\,\vec i+(-\omega\,\vec k)\times(-R\,\vec i)=\omega R\,\vec i+\omega R\,\vec j</annotation></semantics></math></span></div>
         <div class="ans">v<sub>P</sub> = <b>ωR i + ωR j</b></div>
       </div></div>
   </section>
@@ -1328,8 +1605,8 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p><span class="k">¿Se funde todo?</span><br>Hielo hasta 0 °C y fundido: 50·2,1·20 + 50·337 = 2100 + 16 850 = 18 950 J. Solo condensar el vapor da 22 570 J &gt; 18 950 → se funde todo y T<sub>f</sub> &gt; 0.</p>
-        <div class="f">22 570 + 10·4,18·(100 − T) = 18 950 + 50·4,18·T</div>
-        <div class="f">7800 = 250,8·T</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>22</mn><mtext> </mtext><mn>570</mn><mo>+</mo><mn>10</mn><mo>⋅</mo><mn>4,18</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>100</mn><mo>−</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn><mtext> </mtext><mn>950</mn><mo>+</mo><mn>50</mn><mo>⋅</mo><mn>4,18</mn><mtext> </mtext><mi>T</mi></mrow><annotation encoding="application/x-tex">22\,570+10\cdot4{,}18\,(100-T)=18\,950+50\cdot4{,}18\,T</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>7800</mn><mo>=</mo><mn>250,8</mn><mtext> </mtext><mi>T</mi><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>T</mi><mo>=</mo><mfrac><mn>7800</mn><mn>250,8</mn></mfrac></mrow><annotation encoding="application/x-tex">7800=250{,}8\,T\ \Rightarrow\ T=\frac{7800}{250{,}8}</annotation></semantics></math></span></div>
         <div class="ans"><b>60 g de agua líquida a 31,1 °C</b></div>
       </div></div>
   </section>
@@ -1382,21 +1659,21 @@ sub,sup{line-height:0}
     <div class="part"><div class="part-q"><b>a)</b><span>Momento de inercia respecto a O y posición del CM.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">I<sub>O</sub> = ML²/3 + mL² = 1,44 + 1,44 = 2,88 kg·m²</div>
-        <div class="f">d<sub>cm</sub> = (3·0,6 + 1·1,2)/4 = 0,75 m de O</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>O</mi></msub><mo>=</mo><mfrac><mrow><mi>M</mi><msup><mi>L</mi><mn>2</mn></msup></mrow><mn>3</mn></mfrac><mo>+</mo><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup><mo>=</mo><mn>1,44</mn><mo>+</mo><mn>1,44</mn><mo>=</mo><mn>2,88</mn><mtext> </mtext><msup><mtext>kg⋅m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I_O=\frac{ML^2}{3}+mL^2=1{,}44+1{,}44=2{,}88\ \text{kg·m}^2</annotation></semantics></math></span></div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>⋅</mo><mn>0,6</mn><mo>+</mo><mn>1</mn><mo>⋅</mo><mn>1,2</mn></mrow><mrow><mn>3</mn><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>0,75</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">d_{cm}=\frac{3\cdot0{,}6+1\cdot1{,}2}{3+1}=0{,}75\ \text{m}</annotation></semantics></math></span></div>
         <div class="ans">I<sub>O</sub> = <b>2,88 kg·m²</b> · CM a <b>0,75 m</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>b)</b><span>Aceleración angular justo al soltarla.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">4·9,8·0,75 = 2,88·α</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>9,8</mn><mo>⋅</mo><mn>0,75</mn><mo>=</mo><mn>2,88</mn><mtext> </mtext><mi>α</mi></mrow><annotation encoding="application/x-tex">4\cdot9{,}8\cdot0{,}75=2{,}88\,\alpha</annotation></semantics></math></span></div>
         <div class="ans">α = <b>10,2 rad/s²</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>c)</b><span>Reacción en O en ese instante.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>ω = 0 → solo aceleración tangencial: a<sub>cm</sub> = 10,2·0,75 = 7,66 m/s² hacia abajo.</p>
-        <div class="f">R − 39,2 = −4·7,66</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>−</mo><mn>39,2</mn><mo>=</mo><mo>−</mo><mn>4</mn><mo>⋅</mo><mn>7,66</mn></mrow><annotation encoding="application/x-tex">R-39{,}2=-4\cdot7{,}66</annotation></semantics></math></span></div>
         <div class="ans">R = <b>8,6 N</b> vertical hacia arriba (R<sub>x</sub> = 0)</div>
       </div></div>
     <div class="part"><div class="part-q"><b>d)</b><span>ω y reacción cuando pasa por la vertical.</span></div>
@@ -1404,7 +1681,7 @@ sub,sup{line-height:0}
       <div class="sol" hidden>
         <p>El CM baja 0,75 m: 4·9,8·0,75 = ½·2,88·ω² → ω² = 20,4, ω = 4,52 rad/s.</p>
         <p>En la vertical el peso pasa por O → α = 0. Solo centrípeta hacia O: a<sub>cm</sub> = 20,4·0,75 = 15,3 m/s² hacia arriba.</p>
-        <div class="f">R − 39,2 = 4·15,3</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>−</mo><mn>39,2</mn><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>15,3</mn></mrow><annotation encoding="application/x-tex">R-39{,}2=4\cdot15{,}3</annotation></semantics></math></span></div>
         <div class="ans">ω = <b>4,52 rad/s</b> · R = <b>100,5 N</b> hacia arriba</div>
       </div></div>
   </section>
@@ -1454,7 +1731,7 @@ sub,sup{line-height:0}
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
         <p>Esquema: foco frío → Q<sub>f</sub> → máquina ← W; máquina → Q<sub>c</sub> = Q<sub>f</sub> + W → foco caliente (el segundo esquema del Tema 5).</p>
-        <div class="f">ε = Q<sub>f</sub>/W   ε<sub>max</sub> = T<sub>f</sub>/(T<sub>c</sub> − T<sub>f</sub>)</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mi>f</mi></msub><mi>W</mi></mfrac><mspace width="2em"/><msub><mi>ε</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>T</mi><mi>f</mi></msub><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\varepsilon=\frac{Q_f}{W}\qquad \varepsilon_{max}=\frac{T_f}{T_c-T_f}</annotation></semantics></math></span></div>
       </div></div>
   </section>
 
@@ -1474,7 +1751,7 @@ sub,sup{line-height:0}
     <div class="part"><div class="part-q"><b>b)</b><span>Rendimiento.</span></div>
       <button class="reveal">Ver solución</button>
       <div class="sol" hidden>
-        <div class="f">η = (6915 − 4988)/(12 471 + 6915) = 1927/19 386</div>
+        <div class="f eqf"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mrow><mn>6915</mn><mo>−</mo><mn>4988</mn></mrow><mrow><mn>12</mn><mtext> </mtext><mn>471</mn><mo>+</mo><mn>6915</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1927</mn><mrow><mn>19</mn><mtext> </mtext><mn>386</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\eta=\frac{6915-4988}{12\,471+6915}=\frac{1927}{19\,386}</annotation></semantics></math></span></div>
         <div class="ans">η = <b>9,9 %</b></div>
       </div></div>
     <div class="part"><div class="part-q"><b>c)</b><span>Compara con un Carnot entre las temperaturas extremas.</span></div>
