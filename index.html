@@ -458,6 +458,42 @@ sub,sup{line-height:0}
       </dl>
     </div>
 
+    <div class="fx">
+      <h4>Los signos: dos cosas distintas que no hay que mezclar</h4>
+      <dl>
+        <dt>Signo de la fuerza</dt><dd>Dice hacia dónde <b>apunta</b>. El peso siempre va hacia abajo: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">F_y=-mg</annotation></semantics></math></span>. Eso no cambia nunca.</dd>
+        <dt>Signo del momento</dt><dd>Dice hacia dónde <b>hace girar</b> el cuerpo alrededor de O. <b>Antihorario = positivo (+)</b>, <b>horario = negativo (−)</b>. Depende de dónde esté la fuerza respecto a O.</dd>
+        <dt>Ejemplo</dt><dd>Un balancín con el eje en el centro. Un niño a la derecha hace bajar la derecha (horario, −). Un niño a la izquierda hace bajar la izquierda (antihorario, +). El peso va hacia abajo en los dos casos, pero el giro es contrario.</dd>
+      </dl>
+      <div class="tblwrap"><table>
+        <tr><th>Fuerza</th><th>Dónde está respecto a O</th><th>Gira</th><th>Signo del momento</th></tr>
+        <tr><td>Hacia abajo ↓</td><td>a la derecha de O</td><td>horario</td><td><b>−</b></td></tr>
+        <tr><td>Hacia abajo ↓</td><td>a la izquierda de O</td><td>antihorario</td><td><b>+</b></td></tr>
+        <tr><td>Hacia arriba ↑</td><td>a la derecha de O</td><td>antihorario</td><td><b>+</b></td></tr>
+        <tr><td>Hacia arriba ↑</td><td>a la izquierda de O</td><td>horario</td><td><b>−</b></td></tr>
+        <tr><td>Hacia la derecha →</td><td>por encima de O</td><td>horario</td><td><b>−</b></td></tr>
+        <tr><td>Hacia la derecha →</td><td>por debajo de O</td><td>antihorario</td><td><b>+</b></td></tr>
+        <tr><td>Hacia la izquierda ←</td><td>por encima de O</td><td>antihorario</td><td><b>+</b></td></tr>
+        <tr><td>Hacia la izquierda ←</td><td>por debajo de O</td><td>horario</td><td><b>−</b></td></tr>
+        <tr><td>Cualquiera</td><td>su recta pasa por O</td><td>no gira</td><td><b>0</b></td></tr>
+      </table></div>
+      <dl>
+        <dt>Cómo usar la tabla</dt><dd><b>Fuerza vertical</b> → mira si está a la izquierda o a la derecha de O. <b>Fuerza horizontal</b> → mira si está por encima o por debajo de O. Una fuerza horizontal a la misma altura que O no hace girar nada, aunque esté lejos.</dd>
+        <dt>Truco</dt><dd>Imagina el cuerpo clavado con una chincheta en O y mira hacia dónde lo haría girar esa fuerza ella sola.</dd>
+        <dt>Con la fórmula</dt><dd><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>x</mi><mtext> </mtext><msub><mi>F</mi><mi>y</mi></msub><mo>−</mo><mi>y</mi><mtext> </mtext><msub><mi>F</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">M=x\,F_y-y\,F_x</annotation></semantics></math></span> da el signo sola si metes cada número con su signo. Ejemplo: peso a la izquierda de O → <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&lt;0</annotation></semantics></math></span> y <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>y</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_y&lt;0</annotation></semantics></math></span> → negativo por negativo = <b>positivo</b>.</dd>
+      </dl>
+    </div>
+
+    <div class="ex"><b>Ejemplo resuelto de signos · boletín 6, escalera</b> (pared a la izquierda, momentos en el pie B):
+      <div class="tblwrap" style="margin:8px 0;background:var(--paper)"><table>
+        <tr><th>Fuerza</th><th>Cómo es</th><th>Dónde está respecto a B</th><th>Giro</th><th>Signo</th></tr>
+        <tr><td>Peso</td><td>vertical, hacia abajo</td><td>a la izquierda (el centro está hacia la pared)</td><td>antihorario</td><td><b>+</b></td></tr>
+        <tr><td>N<sub>A</sub></td><td>horizontal, hacia la derecha</td><td>por encima (A está arriba)</td><td>horario</td><td><b>−</b></td></tr>
+        <tr><td>N<sub>B</sub> y F<sub>R</sub></td><td>pasan por B</td><td>en B</td><td>no gira</td><td><b>0</b></td></tr>
+      </table></div>
+      <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><munder><mrow><mo>−</mo><msub><mi>N</mi><mi>A</mi></msub><mtext> </mtext><mi>L</mi><mi>sin</mi><mo>⁡</mo><msup><mn>60</mn><mo>∘</mo></msup></mrow><mo stretchy="true">⏟</mo></munder><mtext>horario</mtext></munder><mo>+</mo><munder><munder><mrow><mi>W</mi><mtext> </mtext><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>L</mi><mn>2</mn></mfrac></mstyle><mi>cos</mi><mo>⁡</mo><msup><mn>60</mn><mo>∘</mo></msup></mrow><mo stretchy="true">⏟</mo></munder><mtext>antihorario</mtext></munder><mo>=</mo><mn>0</mn><mtext> </mtext><mo>⇒</mo><mtext> </mtext><msub><mi>N</mi><mi>A</mi></msub><mtext> </mtext><mi>L</mi><mi>sin</mi><mo>⁡</mo><msup><mn>60</mn><mo>∘</mo></msup><mo>=</mo><mi>W</mi><mtext> </mtext><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>L</mi><mn>2</mn></mfrac></mstyle><mi>cos</mi><mo>⁡</mo><msup><mn>60</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex"> \underbrace{-N_A\,L\sin60^\circ}_{\text{horario}}+\underbrace{W\,\tfrac L2\cos60^\circ}_{\text{antihorario}}=0\ \Rightarrow\ N_A\,L\sin60^\circ=W\,\tfrac L2\cos60^\circ </annotation></semantics></math></span>
+      Uno positivo y otro negativo: se compensan y la escalera no gira. Pasar el negativo al otro lado es lo mismo que igualar los dos tamaños.</div>
+
     <div class="ex"><b>Ejemplo 1 (peso, fuerza vertical) · boletín 16a:</b> la barra OA horizontal de 6 kg sale de O hacia la izquierda. Su peso actúa en el centro, en <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>0,25</mn><mo separator="true">;</mo><mtext> </mtext><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-0{,}25;\ 0)</annotation></semantics></math></span>:
       <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>P</mi></msub><mo>=</mo><mi>x</mi><mtext> </mtext><msub><mi>F</mi><mi>y</mi></msub><mo>−</mo><mi>y</mi><mtext> </mtext><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0,25</mn><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mo>−</mo><mn>6</mn><mo>⋅</mo><mn>9,8</mn><mo stretchy="false">)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mo>+</mo><mn>14,7</mn><mtext> N⋅m</mtext><mspace width="1em"/><mo stretchy="false">(</mo><mtext>antihorario</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex"> M_P=x\,F_y-y\,F_x=(-0{,}25)\cdot(-6\cdot9{,}8)-0=+14{,}7\ \text{N·m}\quad(\text{antihorario}) </annotation></semantics></math></span>
       Tiene sentido: una barra que sale hacia la izquierda cae girando en sentido antihorario.</div>
